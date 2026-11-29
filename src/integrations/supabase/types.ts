@@ -1309,6 +1309,19 @@ export type Database = {
         Returns: boolean
       }
       is_approved: { Args: never; Returns: boolean }
+      public_training_sessions: {
+        Args: never
+        Returns: {
+          address: string | null
+          code: string
+          event_dates: string[] | null
+          is_active: boolean
+          materials_public: boolean
+          name: string
+          organized_by: string | null
+          package_key: string | null
+        }[]
+      }
       is_staff: { Args: never; Returns: boolean }
       is_trainer: { Args: never; Returns: boolean }
       landing_gallery: {

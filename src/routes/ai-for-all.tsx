@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { frontPageTarget } from "@/lib/front-page";
+import { coursePage, frontPageTarget } from "@/lib/front-page";
 import {
   type ActiveEvent,
   DEFAULT_PROFILE,
@@ -44,30 +44,172 @@ const C = {
 const body = { fontFamily: "var(--font-sans)" };
 const display = { fontFamily: "var(--font-display)" };
 
-type Course = { course: string; level: string; text: string; lang?: "en" };
+type Course = { key: string; course: string; level: string; text: string; lang?: "en" };
+
+const SHORT: Course[] = [
+  {
+    key: "hied",
+    course: "AI for Higher Education",
+    level: "80-minute hands-on session · Postgraduate faculty",
+    lang: "en",
+    text: "Use Claude to develop postgraduate seminar outlines, article summaries and critical appraisals, case-based assessments with rubrics, and presentation decks for Master's, MPhil and PhD courses.",
+  },
+  {
+    key: "judiciary",
+    course: "AI in Judiciary",
+    level: "2-hour hands-on session · Judges and court officers",
+    lang: "en",
+    text: "Use free AI tools (Gemini, NotebookLM, Google Translate) for legal research, summarising and translating a Likhat, preparing a Bayan or Bahas, and case management, inside the limits of the Supreme Court of Nepal's AI policy. AI assists; it never decides.",
+  },
+];
+
+/* A training session (event) as anyone may see it: no participants, no settings. */
+type Session = {
+  code: string;
+  name: string;
+  organized_by: string | null;
+  address: string | null;
+  event_dates: string[] | null;
+  materials_public: boolean;
+  is_active: boolean;
+  package_key: string | null;
+};
+
+const fmtDay = (d: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(d + "T00:00:00").toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+function sessionDates(ds: string[] | null): string {
+  const d = [...(ds ?? [])].sort();
+  if (!d.length) return "";
+  const a = d[0]!, b = d[d.length - 1]!;
+  if (a === b) return fmtDay(a, { day: "numeric", month: "short", year: "numeric" });
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${Number(a.slice(8))}–${fmtDay(b, { day: "numeric", month: "short", year: "numeric" })}`;
+  return `${fmtDay(a, { day: "numeric", month: "short" })} – ${fmtDay(b, { day: "numeric", month: "short", year: "numeric" })}`;
+}
+
+/* Public sessions open the materials straight away; private ones go through sign-in, which
+ * comes back to the same materials once the participant is signed in. */
+function sessionHref(s: Session): string {
+  const page = `${coursePage(s.package_key)}?event=${encodeURIComponent(s.code)}`;
+  return s.materials_public
+    ? page
+    : `/workshop/login.html?event=${encodeURIComponent(s.code)}&next=${encodeURIComponent(page)}`;
+}
+
+function PackageCard({ c, sessions, wide }: { c: Course; sessions: Session[] | null; wide?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const mine = (sessions ?? []).filter((s) => s.package_key === c.key);
+  const today = new Date().toISOString().slice(0, 10);
+  const en = c.lang === "en";
+  const id = `pkg-${c.key}`;
+  return (
+    <article
+      lang={c.lang}
+      className={`rounded-2xl border${wide ? " sm:col-span-2" : ""}`}
+      style={{ borderColor: en ? C.navy : C.line, background: C.bg }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="block w-full rounded-2xl p-5 text-left transition hover:bg-black/[0.02]"
+      >
+        <p className="text-sm font-bold" style={{ color: C.accent }}>
+          {c.level}
+        </p>
+        <h3 className="mt-1 flex items-center justify-between gap-3 text-xl font-bold">
+          <span>{c.course}</span>
+          <span className="shrink-0 text-sm font-semibold" style={{ color: C.navy }}>
+            {sessions === null
+              ? ""
+              : `${mine.length} ${en ? (mine.length === 1 ? "session" : "sessions") : "तालिम"} ${open ? "▴" : "▾"}`}
+          </span>
+        </h3>
+        <p className="mt-2 text-[15px]" style={{ color: C.muted }}>
+          {c.text}
+        </p>
+      </button>
+      {open && (
+        <div id={id} className="border-t px-5 pb-4 pt-3" style={{ borderColor: C.line }}>
+          {mine.length === 0 ? (
+            <p className="text-sm" style={{ color: C.muted }}>
+              {en ? "No training session yet." : "अहिलेसम्म यो प्याकेजको तालिम भएको छैन।"}
+            </p>
+          ) : (
+            <ul className="divide-y" style={{ borderColor: C.line }}>
+              {mine.map((s) => {
+                const last = [...(s.event_dates ?? [])].sort().pop() ?? "";
+                const done = !!last && last < today;
+                return (
+                  <li key={s.code}>
+                    <a
+                      href={sessionHref(s)}
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3 hover:underline"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">
+                          {s.organized_by || s.name}
+                          {s.is_active && (
+                            <span
+                              className="ml-2 rounded-full px-2 py-0.5 align-middle text-xs font-bold text-white"
+                              style={{ background: C.accent }}
+                            >
+                              {en ? "Now" : "अहिले"}
+                            </span>
+                          )}
+                        </span>
+                        <span className="block text-sm" style={{ color: C.muted }} lang="en">
+                          {[sessionDates(s.event_dates), s.address, s.code].filter(Boolean).join(" · ")}
+                          {done ? " · completed" : ""}
+                        </span>
+                      </span>
+                      <span
+                        className="shrink-0 rounded-full border px-3 py-1 text-xs font-semibold"
+                        style={{ borderColor: s.materials_public ? C.navy : C.line, color: s.materials_public ? C.navy : C.muted }}
+                      >
+                        {s.materials_public
+                          ? en ? "Open materials →" : "सामग्री खोल्नुहोस् →"
+                          : en ? "🔒 Sign in →" : "🔒 साइन इन →"}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
 
 const COURSES: Course[] = [
   {
+    key: "employee",
     course: "कर्मचारीका लागि AI",
     level: "नगरपालिका",
     text: "पत्र, टिप्पणी, प्रतिवेदन, तथ्याङ्क विश्लेषण, प्रस्तुतीकरण र सेवा प्रवाहमा AI को सुरक्षित प्रयोग: नगर कार्यपालिकाको कार्यालयका शाखाहरूको दैनिक काम अनुसार।",
   },
   {
+    key: "employee-rural",
     course: "कर्मचारीका लागि AI",
     level: "गाउँपालिका",
     text: "उही दुई दिने व्यावहारिक तालिम, गाउँ कार्यपालिकाको कार्यालय र गाउँपालिकाको सन्दर्भमा।",
   },
   {
+    key: "representative-municipal",
     course: "जनप्रतिनिधिका लागि AI",
     level: "नगरपालिका",
     text: "नगर प्रमुख, उपप्रमुख, वडाध्यक्ष र सदस्यहरूका लागि सूचना, माइन्युट, भाषण र नगर सभाका लागि आयोजना छनौटमा AI।",
   },
   {
+    key: "representative",
     course: "जनप्रतिनिधिका लागि AI",
     level: "गाउँपालिका",
     text: "अध्यक्ष, उपाध्यक्ष, वडाध्यक्ष र सदस्यहरूका लागि सोही एकदिने कार्यशाला, गाउँ सभा र गाउँ कार्यपालिकाको सन्दर्भमा।",
   },
   {
+    key: "cso",
     course: "AI for CSOs",
     level: "नागरिक समाज संस्था (CSO)",
     lang: "en",
@@ -87,6 +229,16 @@ function Landing() {
   const [profile, setProfile] = useState<SiteProfile>(DEFAULT_PROFILE);
   const [gallery, setGallery] = useState<GalleryItem[] | null>(null);
   const [active, setActive] = useState<ActiveEvent | null>(null);
+  const [sessions, setSessions] = useState<Session[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void supabase.rpc("public_training_sessions").then(({ data }) => {
+      if (live) setSessions((data ?? []) as Session[]);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   const [materials, setMaterials] = useState("/workshop/index.html");
   const [open, setOpen] = useState<GalleryItem | null>(null);
 
@@ -233,60 +385,21 @@ function Landing() {
               पाँच तालिम प्याकेज
             </h2>
             <p className="mt-2 max-w-2xl" style={{ color: C.muted }}>
-              पाठ उही, सन्दर्भ फरक: नगरपालिका र गाउँपालिकाका पद, कार्यपालिका र सभा अनुसार शब्द र उदाहरण
+              प्याकेजमा क्लिक गर्दा त्यसअन्तर्गतका तालिमहरू देखिन्छन्। पाठ उही, सन्दर्भ फरक: नगरपालिका र गाउँपालिकाका पद, कार्यपालिका र सभा अनुसार शब्द र उदाहरण
               मिलाइएका छन्; नागरिक समाज संस्थाका लागि प्रत्येक संस्थाको आफ्नै उपयोग प्रसङ्ग (use case)।
             </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 items-start">
               {COURSES.map((c) => (
-                <article
-                  key={c.course + c.level}
-                  lang={c.lang}
-                  className={`rounded-2xl border p-5${c.lang === "en" ? " sm:col-span-2" : ""}`}
-                  style={{ borderColor: c.lang === "en" ? C.navy : C.line, background: C.bg }}
-                >
-                  <p className="text-sm font-bold" style={{ color: C.accent }}>
-                    {c.level}
-                  </p>
-                  <h3 className="mt-1 text-xl font-bold">{c.course}</h3>
-                  <p className="mt-2 text-[15px]" style={{ color: C.muted }}>
-                    {c.text}
-                  </p>
-                </article>
+                <PackageCard key={c.key} c={c} sessions={sessions} wide={c.lang === "en"} />
               ))}
             </div>
             <h3 style={display} className="mt-10 text-2xl" lang="en">
               Short Training Packages
             </h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <article
-                lang="en"
-                className="rounded-2xl border p-5 sm:col-span-2"
-                style={{ borderColor: C.navy, background: C.bg }}
-              >
-                <p className="text-sm font-bold" style={{ color: C.accent }}>
-                  80-minute hands-on session · Postgraduate faculty
-                </p>
-                <h4 className="mt-1 text-xl font-bold">AI for Higher Education</h4>
-                <p className="mt-2 text-[15px]" style={{ color: C.muted }}>
-                  Use Claude to develop postgraduate seminar outlines, article summaries and critical appraisals,
-                  case-based assessments with rubrics, and presentation decks for Master&apos;s, MPhil and PhD courses.
-                </p>
-              </article>
-              <article
-                lang="en"
-                className="rounded-2xl border p-5 sm:col-span-2"
-                style={{ borderColor: C.navy, background: C.bg }}
-              >
-                <p className="text-sm font-bold" style={{ color: C.accent }}>
-                  2-hour hands-on session · Judges and court officers
-                </p>
-                <h4 className="mt-1 text-xl font-bold">AI in Judiciary</h4>
-                <p className="mt-2 text-[15px]" style={{ color: C.muted }}>
-                  Use free AI tools (Gemini, NotebookLM, Google Translate) for legal research, summarising and translating a
-                  Likhat, preparing a Bayan or Bahas, and case management, inside the limits of the Supreme Court of Nepal&apos;s
-                  AI policy. AI assists; it never decides.
-                </p>
-              </article>
+              {SHORT.map((c) => (
+                <PackageCard key={c.key} c={c} sessions={sessions} wide />
+              ))}
             </div>
           </div>
         </section>
