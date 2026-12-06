@@ -1,0 +1,12 @@
+/* Server-only: the files of each common topic, base64-encoded. Imported only by the
+ * admin-checked server function, so they never ship to the browser bundle. */
+import securityPptx from "@/content/common-topics/security-in-the-era-of-ai.pptx.b64.txt?raw";
+import securityPdf from "@/content/common-topics/security-in-the-era-of-ai.pdf.b64.txt?raw";
+import type { TopicFileKind } from "./common-topics";
+
+export const TOPIC_FILES: Record<string, Partial<Record<TopicFileKind, { name: string; base64: string }>>> = {
+  "security-in-the-era-of-ai": {
+    pptx: { name: "Security-in-the-Era-of-AI.pptx", base64: securityPptx.trim() },
+    pdf: { name: "Security-in-the-Era-of-AI.pdf", base64: securityPdf.trim() },
+  },
+};

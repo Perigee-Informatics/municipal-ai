@@ -10,6 +10,7 @@ import {
   ChevronRight,
   ExternalLink,
   Images,
+  Library,
   Inbox,
   LayoutDashboard,
   ListChecks,
@@ -79,6 +80,11 @@ const GROUPS: Group[] = [
       { to: "/admin/trainings/materials", label: "Training materials", icon: BookOpen },
       { to: "/admin/trainings/landing", label: "Programme page", icon: UserRound },
     ],
+  },
+  {
+    id: "topics",
+    label: "Common Topics",
+    items: [{ to: "/admin/topics", label: "All common topics", icon: Library }],
   },
   { id: "portfolio", label: "Portfolio", items: [{ to: "/admin/portfolio", label: "Portfolio content", icon: UserRound }] },
   {

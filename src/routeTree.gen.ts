@@ -26,6 +26,7 @@ import { Route as AuthenticatedAdminCalendarRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminCatalogRouteImport } from './routes/_authenticated/admin.catalog'
 import { Route as AuthenticatedAdminPortfolioRouteImport } from './routes/_authenticated/admin.portfolio'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminTopicsRouteImport } from './routes/_authenticated/admin.topics'
 import { Route as ApiPublicImportStoryMediaRouteImport } from './routes/api/public/import-story-media'
 import { Route as AuthenticatedAdminMastersInvitationsRouteImport } from './routes/_authenticated/admin.masters.invitations'
 import { Route as AuthenticatedAdminMastersOrganizersRouteImport } from './routes/_authenticated/admin.masters.organizers'
@@ -130,6 +131,12 @@ const AuthenticatedAdminSettingsRoute =
   AuthenticatedAdminSettingsRouteImport.update({
     id: '/settings',
     path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminTopicsRoute =
+  AuthenticatedAdminTopicsRouteImport.update({
+    id: '/topics',
+    path: '/topics',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const ApiPublicImportStoryMediaRoute =
@@ -249,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/topics': typeof AuthenticatedAdminTopicsRoute
   '/api/public/import-story-media': typeof ApiPublicImportStoryMediaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/masters/invitations': typeof AuthenticatedAdminMastersInvitationsRoute
@@ -283,6 +291,7 @@ export interface FileRoutesByTo {
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/topics': typeof AuthenticatedAdminTopicsRoute
   '/api/public/import-story-media': typeof ApiPublicImportStoryMediaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/masters/invitations': typeof AuthenticatedAdminMastersInvitationsRoute
@@ -320,6 +329,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/_authenticated/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/topics': typeof AuthenticatedAdminTopicsRoute
   '/api/public/import-story-media': typeof ApiPublicImportStoryMediaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/masters/invitations': typeof AuthenticatedAdminMastersInvitationsRoute
@@ -357,6 +367,7 @@ export interface FileRouteTypes {
     | '/admin/catalog'
     | '/admin/portfolio'
     | '/admin/settings'
+    | '/admin/topics'
     | '/api/public/import-story-media'
     | '/admin/'
     | '/admin/masters/invitations'
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | '/admin/catalog'
     | '/admin/portfolio'
     | '/admin/settings'
+    | '/admin/topics'
     | '/api/public/import-story-media'
     | '/admin'
     | '/admin/masters/invitations'
@@ -427,6 +439,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/catalog'
     | '/_authenticated/admin/portfolio'
     | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/topics'
     | '/api/public/import-story-media'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/masters/invitations'
@@ -584,6 +597,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/topics': {
+      id: '/_authenticated/admin/topics'
+      path: '/topics'
+      fullPath: '/admin/topics'
+      preLoaderRoute: typeof AuthenticatedAdminTopicsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/api/public/import-story-media': {
       id: '/api/public/import-story-media'
       path: '/api/public/import-story-media'
@@ -711,6 +731,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCatalogRoute: typeof AuthenticatedAdminCatalogRoute
   AuthenticatedAdminPortfolioRoute: typeof AuthenticatedAdminPortfolioRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminTopicsRoute: typeof AuthenticatedAdminTopicsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminMastersInvitationsRoute: typeof AuthenticatedAdminMastersInvitationsRoute
   AuthenticatedAdminMastersOrganizersRoute: typeof AuthenticatedAdminMastersOrganizersRoute
@@ -733,6 +754,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCatalogRoute: AuthenticatedAdminCatalogRoute,
   AuthenticatedAdminPortfolioRoute: AuthenticatedAdminPortfolioRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminTopicsRoute: AuthenticatedAdminTopicsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminMastersInvitationsRoute:
     AuthenticatedAdminMastersInvitationsRoute,
