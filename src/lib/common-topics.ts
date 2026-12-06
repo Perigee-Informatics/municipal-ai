@@ -39,7 +39,7 @@ export const COMMON_TOPICS: CommonTopic[] = [
     updated: "2026-12-06",
     tags: ["Security", "Deepfakes", "Data privacy", "Healthy habits"],
     onlineUrl: "https://claude.ai/artifact/MQZMtMZRPGAhY3usaRUBVn",
-    introLink: { label: "Cover reel (Facebook)", url: "https://www.facebook.com/reel/1355069402280464" },
+    introLink: { label: "Cover reel", url: "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1355069402280464" },
     files: ["pptx", "pdf"],
     outline: [
       "Cover and presenter profile",
