@@ -9,7 +9,7 @@ type Ctx = { supabase: import("@supabase/supabase-js").SupabaseClient; userId: s
 export const getCommonTopicFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
-    z.object({ slug: z.string().regex(/^[a-z0-9-]{1,80}$/), kind: z.enum(["pptx", "pdf"]) }).parse(d),
+    z.object({ slug: z.string().regex(/^[a-z0-9-]{1,80}$/), kind: z.enum(["pptx", "pdf", "data", "answers"]) }).parse(d),
   )
   .handler(async ({ data, context }) => {
     const ctx = context as unknown as Ctx;

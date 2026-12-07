@@ -6,7 +6,8 @@
  * Later, a training package will pull in the common topics listed in `packages` plus its own
  * specific material. For now no topic is linked to a package and none is public.
  */
-export type TopicFileKind = "pptx" | "pdf";
+/** "data" is a practice file for participants; "answers" is the facilitator's reference result. */
+export type TopicFileKind = "pptx" | "pdf" | "data" | "answers";
 
 export type CommonTopic = {
   slug: string;
@@ -118,10 +119,47 @@ export const COMMON_TOPICS: CommonTopic[] = [
     packages: [],
     isPublic: false,
   },
+  {
+    slug: "data-analysis-visualization",
+    title: "Data Analysis and Visualization with Claude",
+    summary:
+      "A 30-minute hands-on session: participants take a deliberately messy file of 1,000 ward service requests, profile and clean it with Claude (keeping a log), chart it, draw findings with numbers, and build an interactive dashboard with filters. Includes the practice CSV and a facilitator answer key. Data is fictional; screens are illustrative mockups.",
+    audience: "Any audience that works with spreadsheets; bring a laptop and a Claude account",
+    slides: 14,
+    updated: "2026-12-07",
+    tags: ["Hands-on", "Data cleaning", "Charts", "Dashboards", "Practice data"],
+    onlineUrl: "https://claude.ai/artifact/HsFno3Q6QB5aXzXS12sgXA",
+    files: ["pptx", "pdf", "data", "answers"],
+    outline: [
+      "Cover and presenter profile",
+      "Plan: 30 minutes, almost all hands-on",
+      "The practice file: 1,000 messy ward service requests",
+      "Set up: turn on file analysis, then upload",
+      "Workout 1: Profile before you fix",
+      "Workout 2: Clean it, and keep a log",
+      "Watch out: day-first or month-first dates",
+      "Workout 3: Ask for the charts you need",
+      "Workout 4: Turn charts into findings",
+      "Workout 5: Make it interactive (dashboard)",
+      "Workout 6: Refine it, then share it",
+      "Four checks for any analysis",
+      "Handle real data with care",
+      "Take-home prompts",
+    ],
+    packages: [],
+    isPublic: false,
+  },
 ];
 
-export const TOPIC_FILE_LABEL: Record<TopicFileKind, string> = { pptx: "PowerPoint (.pptx)", pdf: "PDF" };
+export const TOPIC_FILE_LABEL: Record<TopicFileKind, string> = {
+  pptx: "PowerPoint (.pptx)",
+  pdf: "PDF",
+  data: "Practice data (.csv)",
+  answers: "Answer key (.csv)",
+};
 export const TOPIC_FILE_MIME: Record<TopicFileKind, string> = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   pdf: "application/pdf",
+  data: "text/csv",
+  answers: "text/csv",
 };
