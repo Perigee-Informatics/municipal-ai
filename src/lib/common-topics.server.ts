@@ -4,6 +4,8 @@ import securityPptx from "@/content/common-topics/security-in-the-era-of-ai.pptx
 import securityPdf from "@/content/common-topics/security-in-the-era-of-ai.pdf.b64.txt?raw";
 import connectorsPptx from "@/content/common-topics/connect-claude-email-calendar.pptx.b64.txt?raw";
 import connectorsPdf from "@/content/common-topics/connect-claude-email-calendar.pdf.b64.txt?raw";
+import notebooklmPptx from "@/content/common-topics/notebooklm-official-sources.pptx.b64.txt?raw";
+import notebooklmPdf from "@/content/common-topics/notebooklm-official-sources.pdf.b64.txt?raw";
 import type { TopicFileKind } from "./common-topics";
 
 export const TOPIC_FILES: Record<string, Partial<Record<TopicFileKind, { name: string; base64: string }>>> = {
@@ -14,5 +16,9 @@ export const TOPIC_FILES: Record<string, Partial<Record<TopicFileKind, { name: s
   "connect-claude-email-calendar": {
     pptx: { name: "Connect-Claude-to-Email-and-Calendar.pptx", base64: connectorsPptx.trim() },
     pdf: { name: "Connect-Claude-to-Email-and-Calendar.pdf", base64: connectorsPdf.trim() },
+  },
+  "notebooklm-official-sources": {
+    pptx: { name: "NotebookLM-for-Official-Sources.pptx", base64: notebooklmPptx.trim() },
+    pdf: { name: "NotebookLM-for-Official-Sources.pdf", base64: notebooklmPdf.trim() },
   },
 };

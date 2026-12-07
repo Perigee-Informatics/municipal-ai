@@ -89,6 +89,35 @@ export const COMMON_TOPICS: CommonTopic[] = [
     packages: [],
     isPublic: false,
   },
+  {
+    slug: "notebooklm-official-sources",
+    title: "NotebookLM for Official and Referenced Sources",
+    summary:
+      "A 22-minute hands-on session on NotebookLM (renamed Gemini Notebook in July 2026): load acts, guidelines and reports, then practise five workouts (get the exact clause with citations, compare two versions, test what is not covered, draft a cited briefing note, Studio learning tools), four checks for official work and safe-use habits. Screens are illustrative mockups with sample documents.",
+    audience: "Officials, researchers and staff who work with official documents; bring a laptop, a Google account and 2–3 public PDFs",
+    slides: 13,
+    updated: "2026-12-07",
+    tags: ["Hands-on", "NotebookLM", "Gemini Notebook", "Citations", "Official documents"],
+    onlineUrl: "https://claude.ai/artifact/TRkoawqoLR9ZYnB9vFybii",
+    files: ["pptx", "pdf"],
+    outline: [
+      "Cover and presenter profile",
+      "Plan: 22 minutes, mostly hands-on",
+      "Why NotebookLM: answers from your documents, with citations",
+      "What to load, and the limits",
+      "Build a notebook from official PDFs",
+      "Workout 1: Ask, and get the clause",
+      "Workout 2: Compare two versions",
+      "Workout 3: Test what is not there",
+      "Workout 4: Draft a cited briefing note",
+      "Workout 5: Turn sources into learning tools (optional)",
+      "Four checks for official work",
+      "Protect what you upload",
+      "Take-home prompts",
+    ],
+    packages: [],
+    isPublic: false,
+  },
 ];
 
 export const TOPIC_FILE_LABEL: Record<TopicFileKind, string> = { pptx: "PowerPoint (.pptx)", pdf: "PDF" };
