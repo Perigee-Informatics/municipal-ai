@@ -62,6 +62,33 @@ export const COMMON_TOPICS: CommonTopic[] = [
     packages: [],
     isPublic: false,
   },
+  {
+    slug: "connect-claude-email-calendar",
+    title: "Connect Claude to Your Email and Calendar",
+    summary:
+      "A 20-minute hands-on session: link Claude to Gmail and Google Calendar with connectors, then practise four everyday tasks (find and summarise, draft a reply without sending, review your week, book a meeting) and six habits for safe use. Screens are illustrative mockups with sample data.",
+    audience: "Any audience; bring a laptop or phone and a Google account",
+    slides: 11,
+    updated: "2026-12-07",
+    tags: ["Hands-on", "Connectors", "Gmail", "Google Calendar", "Productivity"],
+    onlineUrl: "https://claude.ai/artifact/Hg7oTAnsb1Ng6bHDDJh4xc",
+    files: ["pptx", "pdf"],
+    outline: [
+      "Cover and presenter profile",
+      "Plan: 20 minutes, mostly hands-on",
+      "What connectors are (and how they differ from plugins)",
+      "What Claude can do in Gmail and Google Calendar",
+      "Connect once: link Gmail and Google Calendar",
+      "Workout 1: Find and summarise emails",
+      "Workout 2: Draft a reply, don’t send it",
+      "Workout 3: Review your week",
+      "Workout 4: Find a time and book it",
+      "Six habits for safe use",
+      "Take-home prompts",
+    ],
+    packages: [],
+    isPublic: false,
+  },
 ];
 
 export const TOPIC_FILE_LABEL: Record<TopicFileKind, string> = { pptx: "PowerPoint (.pptx)", pdf: "PDF" };

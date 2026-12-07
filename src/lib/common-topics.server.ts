@@ -2,11 +2,17 @@
  * admin-checked server function, so they never ship to the browser bundle. */
 import securityPptx from "@/content/common-topics/security-in-the-era-of-ai.pptx.b64.txt?raw";
 import securityPdf from "@/content/common-topics/security-in-the-era-of-ai.pdf.b64.txt?raw";
+import connectorsPptx from "@/content/common-topics/connect-claude-email-calendar.pptx.b64.txt?raw";
+import connectorsPdf from "@/content/common-topics/connect-claude-email-calendar.pdf.b64.txt?raw";
 import type { TopicFileKind } from "./common-topics";
 
 export const TOPIC_FILES: Record<string, Partial<Record<TopicFileKind, { name: string; base64: string }>>> = {
   "security-in-the-era-of-ai": {
     pptx: { name: "Security-in-the-Era-of-AI.pptx", base64: securityPptx.trim() },
     pdf: { name: "Security-in-the-Era-of-AI.pdf", base64: securityPdf.trim() },
+  },
+  "connect-claude-email-calendar": {
+    pptx: { name: "Connect-Claude-to-Email-and-Calendar.pptx", base64: connectorsPptx.trim() },
+    pdf: { name: "Connect-Claude-to-Email-and-Calendar.pdf", base64: connectorsPdf.trim() },
   },
 };
