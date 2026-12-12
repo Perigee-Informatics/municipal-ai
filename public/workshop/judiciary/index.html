@@ -81,6 +81,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top }
 .box { border-radius: var(--r); padding: 12px 16px; margin: 14px 0; border-left: 4px solid var(--navy); background: var(--soft) }
 .box.warn { background: var(--warn-bg); border-left-color: var(--warn-line) }
 .box.trainer { background: var(--ok-bg); border-left-color: var(--ok) }
+.dl { font-size: 14px; margin: 8px 0 14px; padding: 8px 12px; border-left: 3px solid var(--navy); background: var(--surface) }
 .box.download { border-left-color: var(--ok); background: var(--ok-bg) }
 .box-t { font-weight: 700; margin: 0 0 4px }
 .prompt { margin: 14px 0; border-radius: var(--r); background: var(--prompt-bg); border: 1px solid var(--prompt-line); overflow: hidden }
@@ -206,13 +207,16 @@ const PROMPTS = [
   ["Likhat drafting", "Draft a first-draft structure for a [type] Likhat covering these facts and required clauses: [list]. Flag anything you are unsure belongs in this type of document."],
   ["Case management", "I have [N] pending cases of these types: [types], oldest filed [date]. Propose a simple tracker structure and one prioritisation rule."]
 ];
-const RTCF_EXAMPLE = "You are assisting a court researching Nepali civil procedure. Summarise the standard grounds for setting aside an ex-parte decree, using the attached Likhat as context. Answer in three short bullet points. Use only the attached Likhat and laws you can name a source for; do not invent citations; write \"not in the document\" where the Likhat is silent.";
+/* M6: a real, public document (not fictional) for the prompt example and research questions. */
+const CODE_PDF = "https://www.moha.gov.np/upload/5d86f45f45d948e4f661a257a005ba48/files/%E0%A4%AE%E0%A5%81%E0%A4%B2%E0%A5%81%E0%A4%95%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A5%80_%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF_%E0%A4%B8%E0%A4%82%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A4%BE_%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AA(1).pdf";
+const codeLink = (label) => `<a href="${CODE_PDF}" target="_blank" rel="noopener" download>⬇ ${label}</a>`;
+const RTCF_EXAMPLE = "You are assisting a court researching Nepali civil procedure. Summarise the standard grounds for setting aside an ex-parte decree, using the attached National Civil Procedure Code, 2074 (its ex-parte provisions) as context. Answer in three short bullet points. Use only the attached Code; do not invent citations or section numbers; write \"not in the document\" where the Code is silent.";
 const RTCF_PARTS = [
   ["Role", "who the AI should act as", "You are assisting a court researching Nepali civil procedure."],
   ["Task", "what exactly it should do", "Summarise the standard grounds for setting aside an ex-parte decree."],
-  ["Context", "the facts or document it should use", "Using the attached Likhat as context."],
+  ["Context", "the facts or document it should use", "Using the attached National Civil Procedure Code, 2074 (ex-parte provisions) as context."],
   ["Format", "length, structure, language", "Answer in three short bullet points."],
-  ["Constraints", "what to avoid or keep", "Use only the attached Likhat and laws you can name a source for; do not invent citations; say \"not in the document\" where it is silent."]
+  ["Constraints", "what to avoid or keep", "Use only the attached Code; do not invent citations or section numbers; say \"not in the document\" where it is silent."]
 ];
 
 const GBOARD_ANDROID = [
@@ -298,6 +302,14 @@ const CASES = [
       ["081-FA-0077", "Divorce/alimony", "2081/08/01", "Mediation attempted", "Final hearing date"]
     ]) + `<p>Group 4 can use this list to build a tracker and a prioritisation rule — for example, flagging 079-CI-2290 as the oldest pending case for priority review, or grouping cases by "next step needed" to plan a week's hearing calendar.</p>`,
     copy: "Case No. | Type | Filed (BS) | Status | Next step needed\n079-CI-2290 | Property/boundary dispute | 2079/02/14 | Oldest pending case | Priority review\n080-CI-1203 | Contract dispute | 2080/09/20 | Appeal pending | Case file transfer to High Court\n081-CI-0312 | Partition (Ansabanda) | 2081/03/02 | Awaiting defendant's reply | Follow-up notice\n081-CI-0456 | Property/boundary dispute | 2081/06/10 | Evidence stage | Site inspection (muchulka)\n081-CI-0501 | Tenancy (Mohi) rights | 2081/05/18 | Evidence stage | Document verification\n081-CR-0433 | Theft | 2081/07/02 | Charge-sheet filed | Hearing date\n081-CR-0890 | Cheque bounce | 2081/07/15 | Hearing scheduled | Witness summons\n081-FA-0077 | Divorce/alimony | 2081/08/01 | Mediation attempted | Final hearing date"
+  },
+  {
+    id: "c6", code: "M6", real: true, title: "Real public resource — National Civil Procedure Code, 2074 (ex-parte provisions)",
+    html: `<div class="box warn"><p class="box-t">Real document, not fictional</p><p>Unlike M1–M5, this is a genuine, public Government of Nepal document. Use it wherever the materials call for a real attached document — for example the prompt example in the Foundations segment.</p></div>
+    <p class="actions">${codeLink("Download: National Civil Procedure Code, 2074 (2017) — PDF, Ministry of Home Affairs")}</p>
+    <p>This Code governs civil procedure in Nepal's courts, including ex-parte (एकतर्फी) judgments: the provisions on a judgment made in a party's absence, and on appealing or setting it aside.</p>
+    <div class="box"><p class="box-t">Verify before quoting</p><p>The section (दफा) numbers for the ex-parte provisions have not been checked word for word. Before you quote an exact दफा number or wording to the room, find it in the PDF yourself.</p></div>
+    <p>For a genuine past decision instead of the Code, search Nepal's official case database, <a href="https://nkp.gov.np" target="_blank" rel="noopener">Nepal Kanoon Patrika (nkp.gov.np)</a>, for a specific fact pattern before the session.</p>`
   }
 ];
 
@@ -334,7 +346,8 @@ const SESSIONS = [
     ${table(["Part", "Ask yourself", "Example"], RTCF_PARTS.map(([p, q, e]) => [`<strong>${p}</strong>`, q, esc(e)]))}
     <p><strong>Constraints</strong> matter most in court work: they tell the tool to stay inside your document, not to invent citations, and to say when it does not know.</p>
     ${promptBox("Weak prompt (try first)", "Tell me about ex-parte decrees.")}
-    ${promptBox("Role / Task / Context / Format / Constraints", RTCF_EXAMPLE)}`,
+    ${promptBox("Role / Task / Context / Format / Constraints", RTCF_EXAMPLE)}
+    <p class="dl">The attached document: ${codeLink("National Civil Procedure Code, 2074 (PDF)")} · see <a href="#c6">M6</a> for notes.</p>`,
     trainerNote: "Demo voice typing live on a phone mirrored to the screen, using the M2 Bayan excerpt, and let the room see where punctuation needs a manual fix. Then show the weak prompt and its weak answer, rebuild it with Role/Task/Context/Format/Constraints, and compare the two answers side by side. Test Gboard on one Android phone and one iPhone before the session."
   },
   {
@@ -347,11 +360,12 @@ const SESSIONS = [
     body: `<p><strong>Real-world parallel:</strong> India's Supreme Court runs SUPACE (Supreme Court Portal for Assistance in Court Efficiency), which surfaces relevant precedents and drafts research outlines for judges — cutting manual research time while leaving the final decision with the judge (<a href="${INDIA_REF}" target="_blank" rel="noopener">reference</a>).</p>
     <h3>Live demo</h3>
     ${ol([
-      "Open Gemini (or Perplexity) and ask a plain-language legal research question. With Perplexity, show the source links that back the answer.",
+      "Open Gemini (or Perplexity) and ask a plain-language legal research question. With Perplexity, show the source links that back the answer, and check one against the real Code (<a href=\"#c6\">M6</a>).",
       "Open NotebookLM, upload the sample Likhat (<a href=\"#c1\">M1</a>), and ask for a one-page summary and a timeline of key dates and events. Show that every answer traces back to the uploaded document.",
       "Name the risk: a general chatbot can invent a citation that does not exist; a document-grounded tool like NotebookLM cannot invent facts outside the file you gave it."
     ])}
     ${promptBox("Research question (Gemini or Perplexity)", "What are the standard grounds for setting aside an ex-parte decree under Nepali civil procedure?")}
+    <p class="dl">Materials for this demo: <a href="#c1">M1 — sample Likhat</a> · <a href="#c4">M4 — case fact pattern</a> · ${codeLink("M6 — Civil Procedure Code (PDF)")}</p>
     ${promptBox("Likhat summary (NotebookLM, M1 uploaded)", "Summarise this document in one page for a judge who has not read it. Then list the key dates and parties as a timeline.")}`,
     trainerNote: "The single most important takeaway of this demo is the difference between a general chatbot (can invent citations) and a document-grounded tool (cannot go beyond the file). Say it explicitly."
   },
@@ -369,6 +383,7 @@ const SESSIONS = [
       "Give Gemini or ChatGPT the facts of the <a href=\"#c4\">case summary (M4)</a> and ask for a structured Bahas outline or a first-draft Likhat clause. Show how the officer then edits, verifies and takes ownership of the substance.",
       "Close with the Judiciary ICT Policy, 2083: it permits AI for document management, case organisation and drafting of non-decisional documents — exactly what was just shown — and prohibits AI from writing judgments or writ petitions."
     ])}
+    <p class="dl">Materials for this demo: <a href="#c1">M1 — sample Likhat</a> · <a href="#c2">M2 — sample Bayan</a> · <a href="#c3">M3 — sample Bakapatra</a> · <a href="#c4">M4 — case fact pattern</a></p>
     ${promptBox("Translation", "Translate the following into English, preserving legal terms of art as closely as possible: [paste excerpt]")}
     ${promptBox("Bahas outline", "Based on these facts: [paste M4 facts], draft a structured outline of the main arguments a party could raise, organised by issue.")}`,
     trainerNote: "Keep the translation comparison concrete: point at one legal term where the two tools differ. When showing the Bahas outline, edit it live so the room sees the officer owning the substance."
@@ -389,7 +404,8 @@ const SESSIONS = [
     ])}
     <h3>Which free tool for which task</h3>
     ${table(["Task", "Best free tool", "Why"], TOOLS)}
-    <p>One Google account covers Gemini, NotebookLM and Google Translate. ChatGPT, Perplexity and DeepL are "also worth knowing" tools.</p>`,
+    <p>One Google account covers Gemini, NotebookLM and Google Translate. ChatGPT, Perplexity and DeepL are "also worth knowing" tools.</p>
+    <p class="dl">The group packet: <a href="#c1">M1 Likhat</a> · <a href="#c2">M2 Bayan</a> · <a href="#c3">M3 Bakapatra</a> · <a href="#c4">M4 case summary</a> · <a href="#c5">M5 backlog</a> · ${codeLink("M6 Civil Procedure Code (PDF)")}</p>`,
     trainerNote: "Six tasks don't divide evenly across five groups, so Group 5 pairs Bayan/Bakapatra/Bahas preparation with drafting a Likhat — both are generative drafting with the same tool. Each group needs one shared pre-logged-in device, a printed copy of the sample case packet, and a one-page task card."
   },
   {
@@ -446,7 +462,7 @@ const EXERCISES = [
     steps: [
       "Open Gemini or Perplexity on your group's device.",
       "Ask a plain-language legal research question based on the sample fact pattern (<a href=\"#c4\">M4</a>).",
-      "Read the answer. If you're using Perplexity, open at least one of its cited sources and check whether it actually supports what the answer claims.",
+      "Read the answer. If you're using Perplexity, open at least one of its cited sources and check whether it actually supports what the answer claims. Check the answer against the real Code too: " + codeLink("National Civil Procedure Code, 2074 (PDF)") + " (<a href=\"#c6\">M6</a>).",
       "Ask a follow-up that narrows the question to the fact pattern (add a date, a party type, or a procedural stage).",
       "Discuss: would you trust this answer on its own? What would you check before relying on it in your own work?"
     ],
@@ -535,7 +551,7 @@ function renderSide(cur) {
   });
   h += `</ul><p class="day-h"><b>Group exercises</b><span>Groups 1–5</span></p><ul class="tl">`;
   EXERCISES.forEach(x => { h += `<li><a href="#${x.id}" ${on(x.id)}><span class="t">Ex ${x.n}</span><span>${esc(x.title)}</span></a></li>`; });
-  h += `</ul><p class="day-h"><b>Sample case papers</b><span>Fictional</span></p><ul class="tl">`;
+  h += `</ul><p class="day-h"><b>Sample case papers</b><span>M1–M5 fictional · M6 real</span></p><ul class="tl">`;
   CASES.forEach(c => { h += `<li><a href="#${c.id}" ${on(c.id)}><span class="t">${c.code}</span><span>${esc(c.title.replace(/ \(.*\)$/, ""))}</span></a></li>`; });
   h += `</ul>`;
   $("#side").innerHTML = h;
@@ -615,9 +631,9 @@ function vExercise(x) {
 function vCase(c) {
   const i = CASES.indexOf(c), prev = CASES[i - 1], next = CASES[i + 1];
   return `<div class="wrap prose">
-    <p class="eyebrow">Sample case papers · ${c.code} · Fictional, for training only</p>
+    <p class="eyebrow">Sample case papers · ${c.code} · ${c.real ? "Real public document" : "Fictional, for training only"}</p>
     <h1>${esc(c.title)}</h1>
-    <p class="meta">Case No. 081-CI-0456, District Court, Kailashpur (fictional): boundary dispute over Kitta No. 142, Ward 3, Gaunthali Rural Municipality.</p>
+    ${c.real ? "" : `<p class="meta">Case No. 081-CI-0456, District Court, Kailashpur (fictional): boundary dispute over Kitta No. 142, Ward 3, Gaunthali Rural Municipality.</p>`}
     ${c.text ? promptBox(c.code + " (Nepali)", c.text) + `<div class="box"><p class="box-t">English gloss</p><p>${esc(c.gloss)}</p></div>` : c.html + (c.copy ? promptBox(c.code + " (copy as text)", c.copy) : "")}
     <div class="pager">
       ${prev ? `<a href="#${prev.id}">← ${prev.code}</a>` : `<a href="#s6">← Group work</a>`}
