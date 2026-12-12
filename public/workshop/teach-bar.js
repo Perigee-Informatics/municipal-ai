@@ -6,6 +6,13 @@
  *
  *   TeachBar.mount({ days, titleOf, num, lead: [[id, label]], tail: [[id, label]] })
  *   TeachBar.update(currentId)          // from the page's route()
+ *
+ * Session timer: the room's clock rarely matches the planned times, so the bar runs on a timer the
+ * trainer starts (▶). It shows the time left for the whole session and for the segment that should
+ * be running now, by the plan's durations, and turns amber in the last 2 minutes and red when over.
+ * Durations come from each item's `mins`, else from its "0:00–0:12" range, else from the next item's
+ * start. ⚙ sets the minutes actually available; every segment is scaled to fit. Pause, resume and
+ * reset as needed; the timer survives a reload (saved on this device, per event and day).
  */
 (function () {
   "use strict";
@@ -43,6 +50,16 @@
       "body.tb-embed .top,body.tb-embed .side,body.tb-embed .menu-btn{display:none!important}" +
       "body.tb-embed .shell{display:block!important;grid-template-columns:none!important}" +
       "body.tb-embed main .wrap{max-width:980px}" +
+      ".tm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;border-top:1px dashed var(--line);padding-top:6px}" +
+      ".tm button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);height:32px;padding:0 10px;cursor:pointer}" +
+      ".tm button.go{background:var(--accent);border-color:var(--accent);color:#fff}" +
+      ".tm .big{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}" +
+      ".tm .lab{color:var(--muted);font-size:12.5px}" +
+      ".tm .seg{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}" +
+      ".tm .seg.warn{border-color:#d08700;background:#fff6e0}.tm .seg.over{border-color:#c62828;background:#fdecec}.tm .seg.over .big{color:#c62828}" +
+      ".tm .tot.over .big{color:#c62828}" +
+      ".tm a.jump{font-size:13px;color:var(--accent);text-decoration:underline;border:0;padding:0;background:none}" +
+      ".tm input{width:64px;font:inherit;font-size:14px;height:30px;border:1px solid var(--line);border-radius:6px;padding:0 6px}" +
       "@media print{.tb{display:none}}";
     document.head.appendChild(s);
   }
@@ -68,7 +85,8 @@
       '<div class="tb-rows">' + rows + '</div>' +
       '<button type="button" class="tb-nav" id="tbNext" aria-label="अर्को"' + (idx < 0 || idx >= order.length - 1 ? ' disabled' : '') + '>›</button>' +
       '<button type="button" class="tb-fs' + (fsEl() ? ' on' : '') + '" id="tbFull" title="' + (fsEl() ? 'पूरा स्क्रिनबाट बाहिर (Esc)' : 'पूरा स्क्रिन') + '">' + (fsEl() ? '✕ पूरा स्क्रिन बन्द' : '⛶ पूरा स्क्रिन') + '</button>' +
-      '<span class="tb-size" role="group" aria-label="अक्षरको आकार"><button type="button" id="tbSmaller" title="सानो (−)">A−</button><span id="tbZoom"></span><button type="button" id="tbBigger" title="ठूलो (+)">A+</button></span>';
+      '<span class="tb-size" role="group" aria-label="अक्षरको आकार"><button type="button" id="tbSmaller" title="सानो (−)">A−</button><span id="tbZoom"></span><button type="button" id="tbBigger" title="ठूलो (+)">A+</button></span>' +
+      '<div class="tm" id="tbTimer"></div>';
     bar.innerHTML = h;
     var on = bar.querySelector("a[aria-current]");
     if (on) { try { on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
@@ -77,8 +95,83 @@
     document.getElementById("tbSmaller").onclick = function () { setAdj(adj / 1.12); };
     document.getElementById("tbBigger").onclick = function () { setAdj(adj * 1.12); };
     document.getElementById("tbFull").onclick = toggleFull;
+    curId = cur;
+    drawTimer();
     fit();
   }
+
+  /* ---------- session timer ---------- */
+  var curId = null, tick = null, setting = false;
+  var EN = (document.documentElement.getAttribute("lang") || "ne").slice(0, 2) === "en";
+  var L = function (ne, en) { return EN ? en : ne; };
+  function hm(v) { var m = /(\d{1,2}):(\d{2})/.exec(String(v || "").replace(/[०-९]/g, function (d) { return DEV.indexOf(d); })); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function dayOf(id) { for (var i = 0; i < cfg.days.length; i++) for (var j = 0; j < cfg.days[i].items.length; j++) if (cfg.days[i].items[j].id === id) return i; return -1; }
+  /* [{id, title, mins, brk}] for one day */
+  function planOf(di) {
+    var items = (cfg.days[di] || { items: [] }).items, out = [];
+    items.forEach(function (it, k) {
+      var mins = it.mins != null ? +it.mins : null;
+      if (mins == null) { var r = String(it.start || "").replace(/[०-९]/g, function (d) { return DEV.indexOf(d); }).split(/[–-]/); if (r.length > 1 && hm(r[0]) != null && hm(r[1]) != null) mins = hm(r[1]) - hm(r[0]); }
+      if (mins == null) { var a = hm(it.start), nx = items[k + 1], b = nx ? hm(nx.start) : (it.end ? hm(it.end) : null); if (a != null && b != null && b > a) mins = b - a; }
+      if (mins == null || !(mins > 0)) mins = 15;
+      out.push({ id: it.id, title: it.kind === "break" ? (it.title || L("विश्राम", "Break")) : cfg.titleOf(it), mins: mins, brk: it.kind === "break" });
+    });
+    return out;
+  }
+  var KEY = "tb-timer:" + location.pathname + ":" + (q.get("event") || "");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  function save(st) { try { if (st) localStorage.setItem(KEY, JSON.stringify(st)); else localStorage.removeItem(KEY); } catch (e) {} }
+  function elapsedMs(st) { return st ? (st.acc || 0) + (st.run ? Date.now() - st.run : 0) : 0; }
+  function clock(ms) {
+    var neg = ms < 0, t = Math.round(Math.abs(ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    var str = (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+    return (neg ? "+" : "") + (EN ? str : dn(str));
+  }
+  function drawTimer() {
+    var box = document.getElementById("tbTimer"); if (!box || !cfg) return;
+    var st = load(), di = st ? st.day : Math.max(0, dayOf(curId));
+    var started = !!(st && !st.idle);
+    var plan = planOf(di), planned = plan.reduce(function (a, p) { return a + p.mins; }, 0);
+    var total = st && st.total ? st.total : planned, f = total / planned;
+    var el = started ? elapsedMs(st) : 0, left = total * 60000 - el;
+    var h = "";
+    if (setting) {
+      h = '<span class="lab">' + L("उपलब्ध समय (मिनेट)", "Time available (minutes)") + '</span><input id="tmMin" type="number" min="5" max="600" value="' + Math.round(total) + '">' +
+        '<button type="button" class="go" id="tmOk">' + L("ठीक छ", "Set") + '</button><button type="button" id="tmCancel">' + L("रद्द", "Cancel") + '</button>' +
+        '<span class="lab">' + L("योजना: ", "Plan: ") + (EN ? planned : dn(planned)) + L(" मिनेट; सबै खण्ड यही अनुपातमा मिलाइन्छन्।", " min; every segment is scaled to fit.") + '</span>';
+    } else if (!started) {
+      h = '<button type="button" class="go" id="tmStart">▶ ' + L("टाइमर सुरु", "Start timer") + '</button>' +
+        '<span class="lab">' + (cfg.days.length > 1 ? L("दिन ", "Day ") + (EN ? di + 1 : dn(di + 1)) + " · " : "") + L("कुल ", "Total ") + clock(total * 60000) + '</span>' +
+        '<button type="button" id="tmSet" title="' + L("उपलब्ध समय मिलाउनुहोस्", "Set the time available") + '">⚙ ' + clock(total * 60000) + '</button>';
+    } else {
+      var t = 0, seg = null, segLeft = 0;
+      for (var i = 0; i < plan.length; i++) { var d = plan[i].mins * f * 60000; if (el < t + d || i === plan.length - 1) { seg = plan[i]; segLeft = t + d - el; break; } t += d; }
+      var cls = segLeft < 0 ? " over" : segLeft < 120000 ? " warn" : "";
+      h = '<button type="button" id="tmToggle">' + (st.run ? "⏸ " + L("रोक्नुहोस्", "Pause") : "▶ " + L("जारी", "Resume")) + '</button>' +
+        '<span class="tot' + (left < 0 ? " over" : "") + '"><span class="lab">' + L("कुल बाँकी ", "Total left ") + '</span><span class="big">' + clock(left) + '</span></span>' +
+        (seg ? '<span class="seg' + cls + '"><span class="lab">' + L("अहिले: ", "Now: ") + esc(seg.title) + '</span><span class="big">' + clock(segLeft) + '</span>' +
+          (seg.id !== curId && !seg.brk ? '<a class="jump" href="#' + seg.id + '">' + L("त्यहाँ जानुहोस् →", "go there →") + '</a>' : '') + '</span>' : '') +
+        '<button type="button" id="tmSet" title="' + L("उपलब्ध समय मिलाउनुहोस्", "Set the time available") + '">⚙ ' + clock(total * 60000) + '</button>' +
+        '<button type="button" id="tmReset" title="' + L("टाइमर फेरि सुरुबाट", "Reset the timer") + '">↺</button>';
+    }
+    box.innerHTML = h;
+    var on = function (id, fn) { var b = document.getElementById(id); if (b) b.onclick = fn; };
+    on("tmStart", function () { var s0 = load(); save({ day: s0 && s0.idle ? s0.day : Math.max(0, dayOf(curId)), run: Date.now(), acc: 0, total: (s0 && s0.total) || null }); drawTimer(); });
+    on("tmToggle", function () { var s2 = load(); if (!s2) return; if (s2.run) { s2.acc = elapsedMs(s2); s2.run = 0; } else s2.run = Date.now(); save(s2); drawTimer(); });
+    on("tmReset", function () { if (confirmReset()) { save(null); drawTimer(); } });
+    on("tmSet", function () { setting = true; drawTimer(); var i2 = document.getElementById("tmMin"); if (i2) i2.focus(); });
+    on("tmCancel", function () { setting = false; drawTimer(); });
+    on("tmOk", function () {
+      var v = parseInt(document.getElementById("tmMin").value, 10); setting = false;
+      if (v >= 5) { var s3 = load(); if (s3) { s3.total = v; save(s3); } else pendingTotal(v); }
+      drawTimer();
+    });
+    clearInterval(tick); if (started && st.run && !setting) tick = setInterval(drawTimer, 1000);
+  }
+  /* a total chosen before starting is kept until the timer starts */
+  function pendingTotal(v) { save({ day: Math.max(0, dayOf(curId)), run: 0, acc: 0, total: v, idle: true }); }
+  var _reset = 0;
+  function confirmReset() { var now = Date.now(); if (now - _reset < 3000) { _reset = 0; return true; } _reset = now; var b = document.getElementById("tmReset"); if (b) b.textContent = L("↺ फेरि थिच्नुहोस्", "↺ press again to reset"); setTimeout(function () { var b2 = document.getElementById("tmReset"); if (b2) b2.textContent = "↺"; }, 3000); return false; }
 
   /* Fill the screen: the lesson column (about 1000 px) is enlarged to the window's width and kept in the
      middle, so in full screen on a projector the text is large and there is no empty right half.

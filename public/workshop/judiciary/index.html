@@ -142,7 +142,7 @@ td { padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top }
 <script src="/workshop/lang.js?v=20261126d"></script>
 <script src="../account.js"></script>
 <script src="../event-info.js?v=20261126c"></script>
-<script src="../teach-bar.js"></script>
+<script src="/workshop/teach-bar.js?v=20261212a"></script>
 <script>
 (function () {
 "use strict";
@@ -316,7 +316,7 @@ const CASES = [
 /* ---------- Sessions (the 120-minute run-of-show) ---------- */
 const SESSIONS = [
   {
-    id: "s1", n: 1, time: "11:00–11:05", mins: 5, title: "Welcome and the Supreme Court AI policy",
+    id: "s1", n: 1, mins: 5, title: "Welcome and the Supreme Court AI policy",
     whatToDo: [
       "Frame the session around the judiciary's own AI policy — the Judiciary ICT Policy, 2083: what is permitted, what is off-limits, and why.",
       "Download the policy (PDF) below and keep it open for the session.",
@@ -328,10 +328,10 @@ const SESSIONS = [
     trainerNote: "Open with the policy: the participants' own court has already drawn the line, and this session works inside it. That pre-empts the natural caution of senior judicial officers."
   },
   {
-    id: "s2", n: 2, time: "11:05–11:25", mins: 20, title: "Foundations: Nepali voice typing and prompt vocabulary",
+    id: "s2", n: 2, mins: 15, title: "Foundations: Nepali voice typing and prompt vocabulary",
     whatToDo: [
-      "Part 1 (10 min): enable Nepali voice typing with Gboard, then dictate 2–3 sentences from the sample Bayan (M2).",
-      "Part 2 (10 min): learn five words — prompt, context, follow-up, hallucination, grounding — and the Role/Task/Context/Format/Constraints framework.",
+      "Part 1 (8 min): enable Nepali voice typing with Gboard, then dictate 2–3 sentences from the sample Bayan (M2).",
+      "Part 2 (7 min): learn five words — prompt, context, follow-up, hallucination, grounding — and the Role/Task/Context/Format/Constraints framework.",
       "Compare a weak, vague prompt with the same question rebuilt with Role/Task/Context/Format/Constraints."
     ],
     body: `<h2>Part 1 — Enable Nepali voice typing with Gboard</h2>
@@ -351,10 +351,10 @@ const SESSIONS = [
     trainerNote: "Demo voice typing live on a phone mirrored to the screen, using the M2 Bayan excerpt, and let the room see where punctuation needs a manual fix. Then show the weak prompt and its weak answer, rebuild it with Role/Task/Context/Format/Constraints, and compare the two answers side by side. Test Gboard on one Android phone and one iPhone before the session."
   },
   {
-    id: "s3", n: 3, time: "11:25–11:37", mins: 12, title: "Case study 1: legal research and Likhat analysis",
+    id: "s3", n: 3, mins: 10, title: "Case study 1: legal research and Likhat analysis",
     whatToDo: [
-      "See a real-world parallel: India's SUPACE (3 min).",
-      "Watch the live demo: a research question in Gemini or Perplexity, then a Likhat summary and timeline in NotebookLM (7 min).",
+      "See a real-world parallel: India's SUPACE (2 min).",
+      "Watch the live demo: a research question in Gemini or Perplexity, then a Likhat summary and timeline in NotebookLM (6 min).",
       "Questions (2 min)."
     ],
     body: `<p><strong>Real-world parallel:</strong> India's Supreme Court runs SUPACE (Supreme Court Portal for Assistance in Court Efficiency), which surfaces relevant precedents and drafts research outlines for judges — cutting manual research time while leaving the final decision with the judge (<a href="${INDIA_REF}" target="_blank" rel="noopener">reference</a>).</p>
@@ -370,10 +370,10 @@ const SESSIONS = [
     trainerNote: "The single most important takeaway of this demo is the difference between a general chatbot (can invent citations) and a document-grounded tool (cannot go beyond the file). Say it explicitly."
   },
   {
-    id: "s4", n: 4, time: "11:37–11:49", mins: 12, title: "Case study 2: translation, drafting and case management",
+    id: "s4", n: 4, mins: 10, title: "Case study 2: translation, drafting and case management",
     whatToDo: [
-      "See a real-world parallel: India's SUVAS (3 min).",
-      "Watch the live demo: Google Translate vs DeepL on a Bayan excerpt, then a Bahas outline in Gemini or ChatGPT (7 min).",
+      "See a real-world parallel: India's SUVAS (2 min).",
+      "Watch the live demo: Google Translate vs DeepL on a Bayan excerpt, then a Bahas outline in Gemini or ChatGPT (6 min).",
       "Questions (2 min)."
     ],
     body: `<p><strong>Real-world parallel:</strong> India's SUVAS (Supreme Court's Vidhik Anuvaad Software) has translated more than 36,000 Supreme Court judgments from English into Hindi and other Indian languages, widening access to justice for non-English speakers (<a href="${INDIA_REF}" target="_blank" rel="noopener">reference</a>).</p>
@@ -389,7 +389,7 @@ const SESSIONS = [
     trainerNote: "Keep the translation comparison concrete: point at one legal term where the two tools differ. When showing the Bahas outline, edit it live so the room sees the officer owning the substance."
   },
   {
-    id: "s5", n: 5, time: "11:49–11:55", mins: 6, title: "Group assignment",
+    id: "s5", n: 5, mins: 4, title: "Group assignment",
     whatToDo: [
       "Form 5 groups (pre-assigned by name on table cards), mixing district- and high-court officers.",
       "Each group takes one exercise and one pre-logged-in device.",
@@ -409,7 +409,7 @@ const SESSIONS = [
     trainerNote: "Six tasks don't divide evenly across five groups, so Group 5 pairs Bayan/Bakapatra/Bahas preparation with drafting a Likhat — both are generative drafting with the same tool. Each group needs one shared pre-logged-in device, a printed copy of the sample case packet, and a one-page task card."
   },
   {
-    id: "s6", n: 6, time: "11:55–12:25", mins: 30, title: "Group work",
+    id: "s6", n: 6, mins: 22, title: "Group work",
     whatToDo: [
       "Work hands-on with your group's task and tool on the shared sample case papers (M1–M5).",
       "Use only the sample materials — never real case files.",
@@ -424,12 +424,12 @@ const SESSIONS = [
     </div>
     <h3>Sample case papers (fictional)</h3>
     ${ul(CASES.map(c => `<a href="#${c.id}">${esc(c.code)}: ${esc(c.title)}</a>`))}`,
-    trainerNote: "Circulate (with a co-facilitator or IT support person) during the 30 minutes. Account friction is the most common way this block overruns — every device should already be signed in."
+    trainerNote: "Circulate (with a co-facilitator or IT support person) during the 22 minutes. Account friction is the most common way this block overruns — every device should already be signed in."
   },
   {
-    id: "s7", n: 7, time: "12:25–12:40", mins: 15, title: "Report-back",
+    id: "s7", n: 7, mins: 12, title: "Report-back",
     whatToDo: [
-      "Each group presents in about 3 minutes.",
+      "Each group presents in about 2 minutes.",
       "Say what you tried, what worked, and what you would double-check before trusting it."
     ],
     body: `${table(["Group", "Report back"], [
@@ -439,10 +439,10 @@ const SESSIONS = [
       ["4 · Case management", "Your proposed tracker structure and one prioritisation rule you'd apply."],
       ["5 · Drafting", "One outline or draft you produced, and the one thing a human still had to add or fix."]
     ])}`,
-    trainerNote: "Keep each group to 3 minutes. After each report, ask the room one question: \"What would you check before relying on this?\""
+    trainerNote: "Keep each group to 2 minutes. After each report, ask the room one question: \"What would you check before relying on this?\""
   },
   {
-    id: "s8", n: 8, time: "12:40–13:00", mins: 20, title: "Synthesis, guardrails and close",
+    id: "s8", n: 8, mins: 12, title: "Synthesis, guardrails and close",
     whatToDo: [
       "Recap the free-tool matrix as a takeaway.",
       "Restate the guardrails, then Q&amp;A.",
@@ -451,7 +451,7 @@ const SESSIONS = [
     body: `<h3>Guardrails</h3>${ul(GUARDRAILS)}
     <h3>Take-home</h3><p>The <a href="#handout">printable handout</a> has the tool matrix, the prompt library and the privacy rule.</p>
     <div class="actions"><a class="btn primary" href="#feedback">Feedback form →</a></div>`,
-    trainerNote: "State the guardrails out loud, more than once — being explicit about the boundary is what earns a cautious senior audience's trust to experiment at all. The last 5 minutes (12:55–13:00) are buffer: close on time regardless."
+    trainerNote: "State the guardrails out loud, more than once — being explicit about the boundary is what earns a cautious senior audience's trust to experiment at all. There is no buffer in the 90-minute plan: watch the timer and close on time."
   }
 ];
 
@@ -519,12 +519,16 @@ const EXERCISES = [
   }
 ];
 
+/* Times are offsets from the start (the room's clock rarely matches): 0:00–0:05, 0:05–0:20, … */
+const hmm = m => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
+SESSIONS.reduce((t, m) => { m.at = t; m.time = hmm(t) + "–" + hmm(t + m.mins); return t + m.mins; }, 0);
+const TOTAL_MIN = SESSIONS.reduce((a, m) => a + m.mins, 0);
 const S_MAP = Object.fromEntries(SESSIONS.map(m => [m.id, m]));
 const E_MAP = Object.fromEntries(EXERCISES.map(m => [m.id, m]));
 const C_MAP = Object.fromEntries(CASES.map(m => [m.id, m]));
 const FB_QS = [
   "Overall, this session was useful for my work in the courts",
-  "The pace was right for a 2-hour session",
+  "The pace was right for the length of the session",
   "The Foundations segment (Nepali voice typing, prompt vocabulary) was clear",
   "There was enough hands-on practice in the group exercise",
   "The sample case materials fitted real court work",
@@ -545,9 +549,9 @@ function renderSide(cur) {
     <a href="#feedback" ${on("feedback")}>Feedback form</a>
     ${isTrainer() ? `<a href="#prep" ${on("prep")}>Facilitator checklist</a>` : ""}
   </div>`;
-  h += `<p class="day-h"><b>2-hour session</b><span>${esc(DATES || "11:00–13:00")}</span></p><ul class="tl">`;
+  h += `<p class="day-h"><b>${TOTAL_MIN}-minute session</b><span>${esc(DATES)}</span></p><ul class="tl">`;
   SESSIONS.forEach(m => {
-    h += `<li><a href="#${m.id}" ${on(m.id)}><span class="t">${esc(m.time.split("–")[0])}</span><span>${m.n}. ${esc(m.title)}</span>${done.has(m.id) ? '<span class="chip done">Done</span>' : ""}</a></li>`;
+    h += `<li><a href="#${m.id}" ${on(m.id)}><span class="t">+${esc(m.time.split("–")[0])}</span><span>${m.n}. ${esc(m.title)}</span>${done.has(m.id) ? '<span class="chip done">Done</span>' : ""}</a></li>`;
   });
   h += `</ul><p class="day-h"><b>Group exercises</b><span>Groups 1–5</span></p><ul class="tl">`;
   EXERCISES.forEach(x => { h += `<li><a href="#${x.id}" ${on(x.id)}><span class="t">Ex ${x.n}</span><span>${esc(x.title)}</span></a></li>`; });
@@ -564,7 +568,7 @@ function vHome() {
   return `<div class="wrap prose">
     <p class="eyebrow">Short Training Packages · AI in Judiciary</p>
     <h1>AI in Judiciary: Using Free AI Tools Inside the Supreme Court's AI Policy</h1>
-    <p class="meta">2-hour hands-on session for judges and senior officers of Nepal's district and high courts.${meta ? "<br>" + esc(meta) : ""}</p>
+    <p class="meta">${TOTAL_MIN}-minute hands-on session for judges and senior officers of Nepal's district and high courts.${meta ? "<br>" + esc(meta) : ""}</p>
     <div class="box"><p class="box-t">Session goal</p><p>Participants see two live case studies, practise one task in a small group on fictional case papers, and leave knowing which free tool fits which court task — and what AI must never do.</p></div>
     <h2>The frame: Nepal's Supreme Court AI policy</h2>
     <p>The Supreme Court Full Court approved the Judiciary ICT Policy, 2083 on 2083/03/10 BS. As reported, it permits AI for legal research, document management and case organisation, drafting of non-decisional documents and administrative support, and prohibits AI from writing judgments, drafting writ petitions, or any task requiring judicial discretion (<a href="${SC_POLICY}" target="_blank" rel="noopener">report</a>). Everything in this session stays inside the permitted zone.</p>
@@ -579,8 +583,9 @@ function vHome() {
       <li>Organise a case backlog into a tracker with a prioritisation rule.</li>
       <li>Apply the guardrails: AI assists, never decides; always verify; never paste real case material into free tools.</li>
     </ol>
-    <h2>Agenda (11:00–13:00)</h2>
-    <div class="tbl"><table><thead><tr><th>Time</th><th>Min</th><th>Segment</th></tr></thead><tbody>${agendaRows}</tbody></table></div>
+    <h2>Agenda (${TOTAL_MIN} minutes)</h2>
+    <p class="meta">Times count from when you start, not the clock. In the Class view, ▶ Start timer shows the time left for the session and for each segment.</p>
+    <div class="tbl"><table><thead><tr><th>From start</th><th>Min</th><th>Segment</th></tr></thead><tbody>${agendaRows}</tbody></table></div>
     <h2>Tools</h2>
     <p>Free tools only. One Google account covers <strong>Gemini</strong>, <strong>NotebookLM</strong> and <strong>Google Translate</strong>; ChatGPT, Perplexity and DeepL are demonstrated as "also worth knowing". Your table's device is already signed in — you don't need your own account today.</p>
     <div class="box warn"><p class="box-t">All case papers are fictional</p><p>Every name, party, case number, date and figure in the sample case papers (M1–M5) is invented for this training. Never substitute real, under-adjudication case material.</p></div>
@@ -596,7 +601,7 @@ function vSession(m) {
   const prev = m.n > 1 ? SESSIONS[m.n - 2] : null;
   const next = m.n < SESSIONS.length ? SESSIONS[m.n] : null;
   return `<div class="wrap prose">
-    <p class="eyebrow">Segment ${m.n} of ${SESSIONS.length} · ${esc(m.time)} (${m.mins} min)</p>
+    <p class="eyebrow">Segment ${m.n} of ${SESSIONS.length} · ${m.mins} min · ${esc(m.time)} from the start</p>
     <h1>${esc(m.title)}</h1>
     <div class="actions">
       <button type="button" class="btn toggle-done" data-sess="${m.id}" aria-pressed="${done.has(m.id)}">${done.has(m.id) ? "✓ Done" : "Mark as done"}</button>
@@ -619,7 +624,7 @@ function vExercise(x) {
     <h1>${esc(x.title)}</h1>
     <h2>Steps</h2>${ol(x.steps)}
     ${x.prompts.map(([l, t]) => promptBox(l, t)).join("")}
-    <div class="box"><p class="box-t">Report back (about 3 minutes)</p><p>${esc(x.report)}</p></div>
+    <div class="box"><p class="box-t">Report back (about 2 minutes)</p><p>${esc(x.report)}</p></div>
     <p class="meta">Tip: always end with a follow-up like "What should I double-check before relying on this?"</p>
     <div class="pager">
       ${prev ? `<a href="#${prev.id}">← Exercise ${prev.n}</a>` : `<a href="#s6">← Group work</a>`}
@@ -735,7 +740,7 @@ function route() {
   window.scrollTo({ top: 0 });
   if (window.TeachBar && TeachBar.on) {
     TeachBar.mount({
-      days: [{ label: "2-hour session", items: SESSIONS.map(m => ({ id: m.id, kind: "session", start: m.time.split("–")[0], title: m.title })) }],
+      days: [{ label: TOTAL_MIN + "-minute session", items: SESSIONS.map(m => ({ id: m.id, kind: "session", start: m.time.split("–")[0], mins: m.mins, title: m.title })) }],
       titleOf: it => S_MAP[it.id].n + ". " + S_MAP[it.id].title,
       num: it => S_MAP[it.id].n,
       lead: [["home", "Overview"]],
