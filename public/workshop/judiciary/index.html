@@ -201,7 +201,7 @@ const GUARDRAILS = [
 ];
 const PROMPTS = [
   ["Legal research", "What are the standard grounds for [legal issue] under Nepali [area of law]? List the relevant provisions and explain each briefly."],
-  ["Likhat summary (NotebookLM)", "Summarise this document in one page for a judge who has not read it. Then list the key dates and parties as a timeline."],
+  ["Likhat summary (NotebookLM)", "Summarise this document in about 150 words for a judge who has not read it. Then list every date in it, with what happened, as a timeline in date order."],
   ["Translation", "Translate the following into [language], preserving legal terms of art as closely as possible: [paste excerpt]"],
   ["Bahas/Bayan drafting", "Based on these facts: [facts], draft a structured outline of the main arguments a party could raise, organised by issue."],
   ["Likhat drafting", "Draft a first-draft structure for a [type] Likhat covering these facts and required clauses: [list]. Flag anything you are unsure belongs in this type of document."],
@@ -233,25 +233,51 @@ const CASES = [
     text: `जग्गा रजिनामा पारित लिखत
 (नमूना — तालिमको लागि मात्र, काल्पनिक)
 
-श्री मालपोत कार्यालय, कैलाशपुर जिल्लामा दर्ता हुने गरी यो रजिनामा जग्गा लिखत देहाय बमोजिम लेखी दिएको विवरणः
+श्री मालपोत कार्यालय, काभ्रेपलाञ्चोक (धुलिखेल) मा पारित हुने गरी लेखिएको यो जग्गा रजिनामा लिखतको व्यहोरा देहाय बमोजिम छ।
 
-लिखत लेखी दिने (बिक्रेता): कृष्ण बहादुर थापा, ठेगानाः गाउँथली गाउँपालिका वडा नं. ३, कैलाशपुर जिल्ला, नागरिकता प्रमाणपत्र नं. XX-XX-XX-XXXXX।
-लिखत लेखी लिने (खरिदकर्ता): मिना कुमारी गुरुङ, ठेगानाः गाउँथली गाउँपालिका वडा नं. ३, कैलाशपुर जिल्ला।
+१. लिखतका पक्षहरू
+लिखत लेखी दिने (बिक्रेता): काभ्रेपलाञ्चोक जिल्ला, गाउँथली गाउँपालिका वडा नं. ३ बस्ने स्वर्गीय दल बहादुर थापाको छोरा, वर्ष ५२ को कृष्ण बहादुर थापा, नागरिकता प्रमाणपत्र नं. XX-XX-XX-XXXXX (जिल्ला प्रशासन कार्यालय, काभ्रेपलाञ्चोकबाट मिति २०४२।०६।१८ मा जारी)।
+लिखत लेखी लिने (खरिदकर्ता): काभ्रेपलाञ्चोक जिल्ला, गाउँथली गाउँपालिका वडा नं. ३ बस्ने राम बहादुर गुरुङकी श्रीमती, वर्ष ४१ की मिना कुमारी गुरुङ, नागरिकता प्रमाणपत्र नं. XX-XX-XX-XXXXX (मिति २०५५।०२।०९ मा जारी)।
 
-जग्गाको विवरणः किट्टा नं. १४२, क्षेत्रफल २ रोपनी ३ आना, गाउँथली गाउँपालिका वडा नं. ३ मा अवस्थित। चार किल्ला: पूर्व — सार्वजनिक बाटो, पश्चिम — खोला, उत्तर — विष्णु प्रसाद शर्माको जग्गा, दक्षिण — रामु थापाको जग्गा।
+२. जग्गाको विवरण
+काभ्रेपलाञ्चोक जिल्ला, गाउँथली गाउँपालिका वडा नं. ३ (साबिक गाउँथली गा.वि.स. वडा नं. ५), सिट नं. ०४५, कित्ता नं. १४२, क्षेत्रफल २ रोपनी ३ आना, जग्गाको किसिम: खेत (अब्बल)।
+चार किल्ला: पूर्व — सार्वजनिक बाटो (कच्ची, ४ मिटर), पश्चिम — गाउँथली खोला, उत्तर — विष्णु प्रसाद शर्माको जग्गा (कि.नं. १४१), दक्षिण — रामु थापाको जग्गा (कि.नं. १४३)।
 
-मूल्यः रु. १५,००,०००।- (अक्षरुपी पन्ध्र लाख रुपैयाँ मात्र), मिति २०७५ साल फागुन ५ गते यसै लिखतबमोजिम बुझी लिएको व्यहोरा दुबै पक्षले मन्जुर गरेका छौं। आफ्नो स्वेच्छाले, कुनै दबाब वा धम्की विना लेखी दिएका हौं।
+३. जग्गाको स्वामित्वको इतिहास (स्रोत)
+(क) मिति २०३४।०८।१५ मा भएको नापी (कित्ता नापी) मा उक्त जग्गा बिक्रेताका पिता दल बहादुर थापाको नाममा दर्ता भएको थियो। नापीको फिल्डबुकमा जग्गाको पश्चिम किल्ला "खोला" जनाइएको छ।
+(ख) मिति २०५२।०३।२० मा पिता दल बहादुर थापाको मृत्यु भएपछि तीन दाजुभाइबीच मिति २०५३।०१।१० मा अंशबण्डा लिखत पारित भई कित्ता नं. १४२ बिक्रेता कृष्ण बहादुर थापाको भागमा परेको हो।
+(ग) मिति २०५३।०२।०५ मा मालपोत कार्यालयबाट बिक्रेताको नाममा दाखिल खारेज भएको हो।
+(घ) अभिलेख अद्यावधिकपछि मिति २०६१।०९।१२ मा बिक्रेताको नाममा नयाँ जग्गाधनी दर्ता प्रमाणपुर्जा (लालपुर्जा) जारी भएको हो।
+(ङ) बिक्रेताले मिति २०६८।०४।१८ मा उक्त जग्गा धितो राखी गाउँथली साना किसान कृषि सहकारी संस्था लिमिटेडबाट रु. ३,००,०००।- ऋण लिएका थिए। उक्त ऋण साँवा ब्याजसहित चुक्ता गरेपछि सहकारी संस्थाले मिति २०७४।१२।२८ मा धितो फुकुवा पत्र दिई मालपोत कार्यालयमा मिति २०७५।०१।०५ मा रोक्का फुकुवा भएको हो।
+(च) उक्त जग्गाको आर्थिक वर्ष २०७४/७५ सम्मको भूमिकर (मालपोत) मिति २०७५।०१।२२ मा गाउँपालिकामा बुझाइएको छ।
 
-साक्षीः (१) हरि प्रसाद अधिकारी (२) सीता देवी तामाङ
-मितिः २०७५।११।०५`,
-    gloss: "Land sale deed — Krishna Bahadur Thapa (seller) transfers Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality, to Mina Kumari Gurung (buyer) for NPR 1,500,000, dated 2075/11/05 BS (~Feb 2019). Boundaries: east — public road, west — a stream, north — Bishnu Prasad Sharma's land, south — Ramu Thapa's land. Two witnesses."
+४. कारोबारको क्रम
+(क) मिति २०७५।०८।१० मा दुवै पक्षबीच बैनापत्र भई खरिदकर्ताले बैना बापत रु. २,००,०००।- बिक्रेतालाई बुझाएको हो।
+(ख) मिति २०७५।१०।०२ मा नापी कार्यालय, काभ्रेपलाञ्चोकका अमिनबाट चारै सँधियारको रोहबरमा जग्गा नापजाँच गरी नक्सा प्रमाणित गराइएको हो। सो समयमा पश्चिम किल्लामा खोला बगिरहेको र किल्ला चिन्ह (ढुङ्गा) गाडिएको व्यहोरा नापजाँच मुचुल्कामा उल्लेख छ।
+(ग) मिति २०७५।१०।२० मा गाउँथली गाउँपालिका वडा नं. ३ को कार्यालयबाट बाटो र सँधियार प्रमाणित सिफारिस लिइएको हो।
+(घ) आज मिति २०७५।११।०५ मा यो लिखत पारित गर्दा बाँकी रकम रु. १३,००,०००।- बैंक चेक (चेक नं. XXXXXX) मार्फत बिक्रेताले बुझिलिएका छन्। यसरी जम्मा मूल्य रु. १५,००,०००।- (अक्षरेपी पन्ध्र लाख रुपैयाँ मात्र) बुझिलिएको व्यहोरा बिक्रेता स्वीकार गर्दछन्।
+(ङ) जग्गाको भोगचलन मिति २०७५।११।१२ भित्र खरिदकर्तालाई हस्तान्तरण गर्ने र मिति २०७५।१२।०१ भित्र खरिदकर्ताको नाममा दाखिल खारेज गराउन बिक्रेताले आवश्यक सहयोग गर्ने छन्।
+
+५. शर्तहरू
+(क) उक्त जग्गामा कसैको हक, दाबी, मोही, धितो वा रोक्का छैन। पछि कसैले दाबी गरेमा बिक्रेता आफैँ जिम्मेवार हुनेछन्।
+(ख) जग्गाको क्षेत्रफल र चार किल्ला नापी नक्सा बमोजिम हुनेछ। खोलाको बहाव परिवर्तन भएमा किल्ला कसरी कायम हुने भन्ने विषय यस लिखतमा उल्लेख छैन।
+(ग) रजिष्ट्रेशन दस्तुर, पूँजीगत लाभकर र अन्य सरकारी दस्तुर खरिदकर्ताले तिर्नेछन्।
+
+हामी दुवै पक्षले यो लिखत आफ्नो राजीखुसीले, होस ठेगानमा रही, कसैको दबाब वा धम्की विना लेखी, पढी, सुनी सही गरेका हौं।
+
+लिखत लेखी दिनेको सही: कृष्ण बहादुर थापा (दायाँ बायाँ औंठाछाप)
+लिखत लेखी लिनेको सही: मिना कुमारी गुरुङ (दायाँ बायाँ औंठाछाप)
+साक्षीहरू: (१) गाउँथली गाउँपालिका वडा नं. ३ बस्ने हरि प्रसाद अधिकारी (२) ऐ. ऐ. बस्ने सीता देवी तामाङ
+लेखक: लेखापढी व्यवसायी, इजाजत नं. XXX, धुलिखेल
+पारित मिति: २०७५।११।०५ (रजिष्ट्रेशन नं. XXXX)`,
+    gloss: "Land sale deed (registered 2075/11/05 BS, ~Feb 2019) — Krishna Bahadur Thapa (seller) transfers Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality, Kavrepalanchok, to Mina Kumari Gurung (buyer) for NPR 1,500,000. History in the deed: 2034/08/15 cadastral survey in the father's name (west boundary: stream); 2052/03/20 father's death; 2053/01/10 partition among three brothers; 2053/02/05 name transfer; 2061/09/12 new land-ownership certificate; 2068/04/18 mortgaged to a cooperative for NPR 300,000; 2074/12/28 loan repaid and release letter; 2075/01/05 lien released; 2075/01/22 land tax paid; 2075/08/10 earnest money NPR 200,000; 2075/10/02 survey and boundary check with all neighbours (stream on the west, boundary stones placed); 2075/10/20 ward recommendation; 2075/11/05 registration and payment of NPR 1,300,000 by cheque; possession by 2075/11/12; name transfer by 2075/12/01. The deed is silent on what happens to the boundary if the stream changes course. Boundaries: east — public road, west — Gaunthali stream, north — Bishnu Prasad Sharma's land, south — Ramu Thapa's land."
   },
   {
     id: "c2", code: "M2", title: "Sample Bayan — party statement (बयान)",
     text: `बयान
 (नमूना — तालिमको लागि मात्र, काल्पनिक)
 
-बयान दिनेः मिना कुमारी गुरुङ, जिल्ला अदालत कैलाशपुरमा दर्ता मुद्दा नं. ०८१-सी.आई.-०४५६ सम्बन्धमा।
+बयान दिनेः मिना कुमारी गुरुङ, जिल्ला अदालत काभ्रेपलाञ्चोकमा दर्ता मुद्दा नं. ०८१-सी.आई.-०४५६ सम्बन्धमा।
 
 म मिना कुमारी गुरुङले सो जग्गा मिति २०७५ साल फागुन ५ गते कृष्ण बहादुर थापाबाट रजिनामा लिखतद्वारा खरिद गरेको हुँ। खरिद गरेपछि देखि हालसम्म निरन्तर भोगचलन गर्दै आएको छु। गत वर्षायाम खोलाको धार परिवर्तन भई जग्गाको पश्चिमी किल्लामा केही हेरफेर आएको हो, तर यसले मेरो स्वामित्वमा कुनै असर पार्दैन भन्ने मेरो भनाइ छ। प्रतिवादी रामु थापाले मेरो जग्गाको दक्षिणी भागमा अतिक्रमण गरी बार लगाइएको हुनाले यो उजुरी गरेको हुँ।
 
@@ -278,7 +304,7 @@ const CASES = [
   },
   {
     id: "c4", code: "M4", title: "One-page case fact pattern summary",
-    html: `<p><strong>Case No. 081-CI-0456, District Court, Kailashpur</strong> — boundary dispute over Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality.</p>
+    html: `<p><strong>Case No. 081-CI-0456, District Court, Kavrepalanchok</strong> — boundary dispute over Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality, Kavrepalanchok.</p>
     <p>Mina Kumari Gurung purchased the land from Krishna Bahadur Thapa by registered deed dated 2075/11/05 BS (<a href="#c1">M1</a>). The deed records the western boundary as a stream and the southern boundary as neighbour Ramu Thapa's land. Following monsoon flooding, the stream's course shifted westward, leaving a strip of newly dry land. Ramu Thapa fenced this strip, claiming it was always part of his southern plot (<a href="#c2">M2</a>). A neighbouring witness's sworn statement corroborates the original 2075 BS boundary as the stream, and confirms the recent shift (<a href="#c3">M3</a>).</p>
     <h3>Issues for discussion</h3>
     <ol>
@@ -287,7 +313,7 @@ const CASES = [
       <li>What case-management steps would move this case toward a site inspection (मुचुल्का / स्थलगत मुआयना) and a hearing date?</li>
     </ol>
     <div class="box warn"><p class="box-t">Not a question to decide today</p><p>This fact pattern is for group discussion and tool practice. No group should attempt to reach a ruling on it.</p></div>`,
-    copy: "Case No. 081-CI-0456, District Court, Kailashpur — boundary dispute over Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality.\nMina Kumari Gurung purchased the land from Krishna Bahadur Thapa by registered deed dated 2075/11/05 BS. The deed records the western boundary as a stream and the southern boundary as neighbour Ramu Thapa's land. Following monsoon flooding, the stream's course shifted westward, leaving a strip of newly dry land. Ramu Thapa fenced this strip, claiming it was always part of his southern plot. A neighbouring witness's sworn statement corroborates the original 2075 BS boundary as the stream, and confirms the recent shift."
+    copy: "Case No. 081-CI-0456, District Court, Kavrepalanchok — boundary dispute over Kitta No. 142 (2 Ropani 3 Aana), Ward 3, Gaunthali Rural Municipality.\nMina Kumari Gurung purchased the land from Krishna Bahadur Thapa by registered deed dated 2075/11/05 BS. The deed records the western boundary as a stream and the southern boundary as neighbour Ramu Thapa's land. Following monsoon flooding, the stream's course shifted westward, leaving a strip of newly dry land. Ramu Thapa fenced this strip, claiming it was always part of his southern plot. A neighbouring witness's sworn statement corroborates the original 2075 BS boundary as the stream, and confirms the recent shift."
   },
   {
     id: "c5", code: "M5", title: "Sample case backlog (case-management exercise)",
@@ -361,12 +387,12 @@ const SESSIONS = [
     <h3>Live demo</h3>
     ${ol([
       "Open Gemini (or Perplexity) and ask a plain-language legal research question. With Perplexity, show the source links that back the answer, and check one against the real Code (<a href=\"#c6\">M6</a>).",
-      "Open NotebookLM, upload the sample Likhat (<a href=\"#c1\">M1</a>), and ask for a one-page summary and a timeline of key dates and events. Show that every answer traces back to the uploaded document.",
+      "Open NotebookLM, upload the sample Likhat (<a href=\"#c1\">M1</a>), and ask for a short summary and a timeline of all the dates in it (there are about 15). Show that every answer traces back to the uploaded document.",
       "Name the risk: a general chatbot can invent a citation that does not exist; a document-grounded tool like NotebookLM cannot invent facts outside the file you gave it."
     ])}
     ${promptBox("Research question (Gemini or Perplexity)", "What are the standard grounds for setting aside an ex-parte decree under Nepali civil procedure?")}
     <p class="dl">Materials for this demo: <a href="#c1">M1 — sample Likhat</a> · <a href="#c4">M4 — case fact pattern</a> · ${codeLink("M6 — Civil Procedure Code (PDF)")}</p>
-    ${promptBox("Likhat summary (NotebookLM, M1 uploaded)", "Summarise this document in one page for a judge who has not read it. Then list the key dates and parties as a timeline.")}`,
+    ${promptBox("Likhat summary (NotebookLM, M1 uploaded)", "Summarise this document in about 150 words for a judge who has not read it. Then list every date in it, with what happened, as a timeline in date order.")}`,
     trainerNote: "The single most important takeaway of this demo is the difference between a general chatbot (can invent citations) and a document-grounded tool (cannot go beyond the file). Say it explicitly."
   },
   {
@@ -434,7 +460,7 @@ const SESSIONS = [
     ],
     body: `${table(["Group", "Report back"], [
       ["1 · Legal research", "One research question you tried, the answer you got, and one thing you'd verify before trusting it."],
-      ["2 · Likhat summary", "Your one-page summary, and what happened when you asked a question outside the document."],
+      ["2 · Likhat summary", "Your short summary, your timeline (did it catch every date?), and what happened when you asked a question outside the document."],
       ["3 · Translation", "The two translations side by side, and the one term you'd flag for human review."],
       ["4 · Case management", "Your proposed tracker structure and one prioritisation rule you'd apply."],
       ["5 · Drafting", "One outline or draft you produced, and the one thing a human still had to add or fix."]
@@ -473,13 +499,13 @@ const EXERCISES = [
     id: "ex2", n: 2, group: 2, tool: "Google NotebookLM", title: "Analysis and summary of a Likhat",
     steps: [
       "Open NotebookLM on your group's device. A notebook with the sample Likhat (<a href=\"#c1\">M1</a>) as a source is ready for you (or add it: Add source → Copied text).",
-      "Ask for a one-page summary.",
-      "Ask for the key dates and events as a timeline.",
-      "Ask a question NotebookLM cannot answer from the document (for example about a law not mentioned in the Likhat) — it should say the document doesn't cover that, rather than guessing.",
+      "Ask for a short summary (about 150 words).",
+      "Ask for a timeline of every date in the deed. Check it against the deed: did it miss or invent any date?",
+      "Ask a question NotebookLM cannot answer from the document (for example what happens to the boundary if the stream moves — the deed is silent on it) — it should say the document doesn't cover that, rather than guessing.",
       "Discuss: how is this different from asking a general chatbot the same questions without uploading the document?"
     ],
-    prompts: [["Summary", "Summarise this document in one page."], ["Timeline", "List the key dates and events in this document as a timeline."], ["Outside the document", "Which section of the Muluki Civil Code governs this sale?"]],
-    report: "Your one-page summary, and what happened when you asked a question outside the document."
+    prompts: [["Summary", "Summarise this document in about 150 words for a judge who has not read it."], ["Timeline", "List every date in this document with what happened on it, as a table in date order. Give the clause number for each."], ["Outside the document", "What does this deed say happens to the western boundary if the stream changes course? And which section of the Muluki Civil Code governs that?"]],
+    report: "Your short summary, your timeline (did it catch every date?), and what happened when you asked a question outside the document."
   },
   {
     id: "ex3", n: 3, group: 3, tool: "Google Translate (compare with DeepL)", title: "Translation of a Likhat",
@@ -638,7 +664,7 @@ function vCase(c) {
   return `<div class="wrap prose">
     <p class="eyebrow">Sample case papers · ${c.code} · ${c.real ? "Real public document" : "Fictional, for training only"}</p>
     <h1>${esc(c.title)}</h1>
-    ${c.real ? "" : `<p class="meta">Case No. 081-CI-0456, District Court, Kailashpur (fictional): boundary dispute over Kitta No. 142, Ward 3, Gaunthali Rural Municipality.</p>`}
+    ${c.real ? "" : `<p class="meta">Case No. 081-CI-0456, District Court, Kavrepalanchok (fictional): boundary dispute over Kitta No. 142, Ward 3, Gaunthali Rural Municipality.</p>`}
     ${c.text ? promptBox(c.code + " (Nepali)", c.text) + `<div class="box"><p class="box-t">English gloss</p><p>${esc(c.gloss)}</p></div>` : c.html + (c.copy ? promptBox(c.code + " (copy as text)", c.copy) : "")}
     <div class="pager">
       ${prev ? `<a href="#${prev.id}">← ${prev.code}</a>` : `<a href="#s6">← Group work</a>`}
