@@ -291,7 +291,7 @@ function ResultsBody({ row, s }: { row: ReportRow; s: ResultsSummary }) {
 }
 
 function attemptsNote(pre: TestResult | null, post: TestResult | null) {
-  return (pre && pre.t > 1) || (post && post.t > 1) ? "The first attempt at each test is scored; later attempts are not counted." : "";
+  return (pre && pre.t > 1) || (post && post.t > 1) ? "Where a test was taken more than once, the first pre-test and the best post-test are used." : "";
 }
 
 function Stat({ label, value, sub, strong }: { label: string; value: string; sub: string; strong?: boolean }) {
