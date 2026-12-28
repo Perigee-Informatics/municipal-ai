@@ -243,7 +243,8 @@ window.COURSE_OUTLINE = {
    "Draft campaign and advocacy content for their CSO's issues and audiences.",
    "Use AI to support concept notes, problem trees, Theory of Change, logframes and donor communication.",
    "Recognise hallucination, bias, plagiarism and copyright risks, and verify outputs before use.",
-   "Apply the traffic-light rules for privacy, confidentiality and safeguarding, and decide when NOT to use AI."
+   "Apply the traffic-light rules for privacy, confidentiality and safeguarding, and decide when NOT to use AI.",
+   "Clean a survey dataset, report missing data, and present verified findings from it, with AI as an assistant."
   ],
   "outcomes": [],
   "sessions": [
@@ -331,7 +332,17 @@ window.COURSE_OUTLINE = {
     "n": "9",
     "day": 1,
     "start": "15:45",
-    "end": "16:00",
+    "end": "16:30",
+    "title": "Data analytics for CSOs: clean, check and present survey data",
+    "objective": "Clean a real-looking survey dataset, report missing data, and present correct findings, using AI as an assistant without risking children's data.",
+    "content": "Why data quality matters (5 min). A baseline sets the starting point that every later result is compared with. Ask: \"What happens if the baseline counts Amargadhi three times?\" Introduce the dataset M12 and the story: 3,000 children, seven local levels, data just arrived from the field. Demo (8 min, D8). The mess, protect first, AI writes a formula, a PivotTable in one minute, AI drafts findings from an aggregated table, and one number checked. Data lab in pairs (22 min, Ex 9 Steps 1–9). Open the file, delete names, remove duplicates, standardise categories, fix numbers, make the missing-data table, check skip logic, and build two PivotTables. Facilitators walk round with the checkpoint numbers. Fast pairs continue with indicators 3–6. Present (7 min, Step 10). Three pairs show one chart and three findings each in one minute. The group checks: Is there a base (n)? Does the title say the finding? Is any claim not in the data? Close (3 min). The cleaning log (Step 12) and the traffic light for data: names are red; child-level rows without names are amber at most, and only with the CSO's permission; aggregated tables are amber, so check before you use them.",
+    "outcome": "A clean dataset with a missing-data table, a cleaning log, and one chart with three verified findings."
+   },
+   {
+    "n": "10",
+    "day": 1,
+    "start": "16:30",
+    "end": "16:45",
     "title": "Action plan, post-assessment and closing",
     "objective": "Turn the day into next week's practice, and measure the learning gain.",
     "content": "Action plan (5 min, Ex 8). Each person writes 3 tasks they will use AI for next week, and 1 task where they will not use it. Post-assessment (7 min). The same quiz as the morning, the confidence rating and the feedback form. Closing (3 min). Share the Workbook and prompt library links. Take a group photo, with consent.",

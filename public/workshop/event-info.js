@@ -367,13 +367,14 @@
     if (!window.WS || /\/workshop\/(profile|login)\.html$/.test(location.pathname)) return;
     WS.init().then(function () {
       if (!WS.session || !(WS.isApproved && WS.isApproved())) return;
-      document.querySelectorAll("a[data-home]").forEach(function (a) {
-        if (a.parentNode.querySelector("a[data-pw]")) return;
+      // One link only: next to the first home link (the top bar), not again in the side menu.
+      if (document.querySelector("a[data-pw]")) return;
+      [document.querySelector("a[data-home]")].filter(Boolean).forEach(function (a) {
         var pw = document.createElement("a");
         pw.setAttribute("data-pw", "");
         pw.href = "/workshop/profile.html?next=" + encodeURIComponent(location.pathname.replace(/^\/workshop\//, "") + location.search) + "#password";
         pw.target = "_top";
-        pw.textContent = "🔑 पासवर्ड बदल्नुहोस्";
+        pw.textContent = window.L ? window.L("🔑 पासवर्ड बदल्नुहोस्", "🔑 Change password") : "🔑 पासवर्ड बदल्नुहोस्";
         pw.style.cssText = "margin-left:14px;font-weight:600;text-decoration:none;font-size:.92em";
         a.parentNode.insertBefore(pw, a.nextSibling);
       });
