@@ -271,7 +271,12 @@
       return client.from("participant_events").delete().eq("profile_id", profileId).eq("event_id", eventId);
     },
 
-    /* Make one event the active event (trainer only; the database checks). Empty code clears it. */
+    /* Switch one event on or off; several can be active at once (trainer only; RLS checks). */
+    setEventActive: function (code, on) {
+      return client.from("events").update({ is_active: !!on }).eq("code", String(code).toUpperCase()).select("code");
+    },
+
+    /* Older call: make one event the only active event. Empty code clears all. */
     setActiveEvent: async function (code) {
       var r = await client.rpc("set_active_event", { p_code: code || "" });
       // If the API has not picked up the function yet (PGRST202 "not found in the schema cache"),

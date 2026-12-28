@@ -137,8 +137,9 @@
       if (code) { var byCode = await WS.loadEventByCode(code); if (await inPkg(byCode)) return byCode; }
       if (WS.profile && WS.profile.event_id) { var own = await WS.loadEventForProfile(); if (await inPkg(own)) return own; }
       var all = (await WS.listEvents()).data || [];
-      var active = all.filter(function (e) { return e.is_active; })[0];
-      if (await inPkg(active)) return active;
+      // several events can be active: take the first active one in this package
+      var actives = all.filter(function (e) { return e.is_active; });
+      for (var a = 0; a < actives.length; a++) if (await inPkg(actives[a])) return actives[a];
       var stored = storedCode(packageKey);
       var byStored = stored && all.filter(function (e) { return e.code === stored; })[0];
       if (await inPkg(byStored)) return byStored;

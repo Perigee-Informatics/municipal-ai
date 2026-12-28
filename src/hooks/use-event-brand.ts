@@ -103,6 +103,7 @@ export async function loadEventBrand(): Promise<EventBrand | null> {
     .from("events")
     .select("organized_by, address")
     .eq("is_active", true)
+    .order("created_at", { ascending: false })
     .limit(1);
   const activeBrand = toBrand(activeRows?.[0]);
   if (activeBrand) return activeBrand;

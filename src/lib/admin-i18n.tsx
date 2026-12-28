@@ -119,6 +119,7 @@ const NE: Record<string, string> = {
   Public: "सार्वजनिक",
   Private: "निजी",
   "Materials public": "सामग्री सार्वजनिक",
+  "Not active": "निष्क्रिय",
   "Materials private": "सामग्री निजी",
   // buttons
   Open: "खोल्नुहोस्",
@@ -126,6 +127,7 @@ const NE: Record<string, string> = {
   Report: "प्रतिवेदन",
   "Generate report": "प्रतिवेदन बनाउनुहोस्",
   "Make active": "सक्रिय बनाउनुहोस्",
+  Deactivate: "निष्क्रिय बनाउनुहोस्",
   Approve: "स्वीकृत गर्नुहोस्",
   Reject: "अस्वीकार",
   Revoke: "फिर्ता लिनुहोस्",

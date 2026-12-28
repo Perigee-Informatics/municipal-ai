@@ -223,8 +223,8 @@ code{background:var(--soft);border-radius:5px;padding:1px 6px;overflow-wrap:anyw
 </div>
 
 <script src="/workshop/vendor/qrcode.js?v=1.4.4"></script>
-<script src="/workshop/account.js?v=20261228c"></script>
-<script src="/workshop/event-info.js?v=20261228c"></script>
+<script src="/workshop/account.js?v=20261229a"></script>
+<script src="/workshop/event-info.js?v=20261229a"></script>
 <script src="/workshop/trainer-nav.js?v=20261116b"></script>
 <script src="/workshop/media.js?v=20261114b"></script>
 <script>
@@ -395,20 +395,12 @@ code{background:var(--soft);border-radius:5px;padding:1px 6px;overflow-wrap:anyw
     } catch (e) {}
   }
 
-  /* Set (or clear, with "") the active event by calling the database API directly with the
-     trainer's session, so this does not depend on which copy of account.js the browser has.
-     If the API does not know the function yet (PGRST202), do the same with two updates. */
-  async function setActive(code) {
+  /* Switch this event on or off. Several events can be active at the same time; row-level
+     security limits the change to trainers. */
+  async function setActive(code, on) {
     var h = { apikey: WS.SB_KEY, Authorization: "Bearer " + WS.token(), "Content-Type": "application/json" };
-    var res = await fetch(WS.SB_URL + "/rest/v1/rpc/set_active_event", { method: "POST", headers: h, body: JSON.stringify({ p_code: code || "" }) });
-    if (res.ok) return {};
-    var err = await res.json().catch(function () { return { message: "HTTP " + res.status }; });
-    if (!(err.code === "PGRST202" || /schema cache|could not find the function/i.test(err.message || ""))) return { error: err };
-    var off = await fetch(WS.SB_URL + "/rest/v1/events?is_active=eq.true", { method: "PATCH", headers: h, body: JSON.stringify({ is_active: false }) });
-    if (!off.ok) return { error: await off.json().catch(function () { return { message: "HTTP " + off.status }; }) };
-    if (!code) return {};
-    var on = await fetch(WS.SB_URL + "/rest/v1/events?code=eq." + encodeURIComponent(code), { method: "PATCH", headers: h, body: JSON.stringify({ is_active: true }) });
-    return on.ok ? {} : { error: await on.json().catch(function () { return { message: "HTTP " + on.status }; }) };
+    var res = await fetch(WS.SB_URL + "/rest/v1/events?code=eq." + encodeURIComponent(code), { method: "PATCH", headers: h, body: JSON.stringify({ is_active: !!on }) });
+    return res.ok ? {} : { error: await res.json().catch(function () { return { message: "HTTP " + res.status }; }) };
   }
 
   $("activeBtn").addEventListener("click", async function () {
@@ -417,7 +409,7 @@ code{background:var(--soft);border-radius:5px;padding:1px 6px;overflow-wrap:anyw
     btn.disabled = true;
     m.textContent = "सुरक्षित हुँदैछ…"; m.className = "msg";
     try {
-      r = await setActive(makeActive ? EV.code : "");
+      r = await setActive(EV.code, makeActive);
     } catch (err) {
       r = { error: { message: (err && err.message) || String(err) } };
     }
@@ -427,7 +419,7 @@ code{background:var(--soft);border-radius:5px;padding:1px 6px;overflow-wrap:anyw
     try { var fresh = await WS.loadEventByCode(EV.code); if (fresh) EV.is_active = !!fresh.is_active; else EV.is_active = makeActive; }
     catch (e) { EV.is_active = makeActive; }
     if (EV.is_active !== makeActive) { m.textContent = "बदल्न सकिएन: डाटाबेसमा परिवर्तन देखिएन।"; m.className = "msg bad"; renderHead(); return; }
-    m.textContent = EV.is_active ? "यो अब सक्रिय इभेन्ट हो। अरू इभेन्ट स्वतः निष्क्रिय भए।" : "अब कुनै इभेन्ट सक्रिय छैन।";
+    m.textContent = EV.is_active ? "यो इभेन्ट अब सक्रिय छ।" : "यो इभेन्ट अब निष्क्रिय छ।";
     m.className = "msg ok";
     renderHead();
   });

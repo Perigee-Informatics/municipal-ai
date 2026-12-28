@@ -72,9 +72,9 @@ function TrainingEventPage() {
     );
 
   async function setActive(on: boolean) {
-    const { error } = await supabase.rpc("set_active_event", { p_code: on ? ev!.code : "" });
+    const { error } = await supabase.from("events").update({ is_active: on }).eq("id", ev!.id);
     if (error) { toast.error(error.message); return; }
-    toast.success(on ? "This is now the active event shown to visitors." : "No event is active now.");
+    toast.success(on ? "This event is now active." : "This event is now not active.");
     refreshTraining(qc);
   }
   async function setPublic(pub: boolean) {
@@ -122,7 +122,7 @@ function TrainingEventPage() {
           </div>
           <Button variant={ev.is_active ? "secondary" : "outline"} size="sm" onClick={() => setActive(!ev.is_active)}>
             <Power />
-            {ev.is_active ? "Deactivate" : "Make active"}
+            <Tx>{ev.is_active ? "Deactivate" : "Make active"}</Tx>
           </Button>
           <Button variant="outline" size="sm" onClick={() => navigate({ search: { tab, edit: 1 } })}>
             <Pencil />

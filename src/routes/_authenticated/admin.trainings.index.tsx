@@ -225,7 +225,21 @@ function EventRow({
           <div className="text-xs text-muted-foreground">{[pkgName, enDates(ev.event_dates), ev.address].filter(Boolean).join(" · ")}</div>
           <div className="text-xs text-muted-foreground">{counts}</div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label
+            className={`mr-1 flex items-center gap-2 rounded-full border px-3 py-1 text-sm ${ev.is_active ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "border-border text-muted-foreground"}`}
+            title={ev.is_active ? "Active: shown to visitors and in the live list. Click to switch off." : "Not active. Click to switch on."}
+          >
+            <Switch
+              checked={!!ev.is_active}
+              onCheckedChange={async (v) => {
+                await patch({ is_active: v });
+                toast.success(v ? `${ev.code} is now active.` : `${ev.code} is now not active.`);
+              }}
+              aria-label={`Active: ${ev.code}`}
+            />
+            <Tx>{ev.is_active ? "Active" : "Not active"}</Tx>
+          </label>
           <Button asChild size="sm">
             <Link to="/admin/trainings/event/$code" params={{ code: ev.code }}>
               <Tx>Open</Tx>
