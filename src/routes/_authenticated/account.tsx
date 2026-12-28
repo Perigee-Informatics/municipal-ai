@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { brandLine, useEventBrand } from "@/hooks/use-event-brand";
@@ -91,6 +92,8 @@ function AccountPage() {
           </dl>
         )}
 
+        {data && <ChangePassword />}
+
         <button
           type="button"
           onClick={handleSignOut}
@@ -112,5 +115,81 @@ function AccountPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+const inputCls =
+  "mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground";
+
+function ChangePassword() {
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (pw !== pw2) {
+      setMsg({ ok: false, text: "दुवै पासवर्ड मिलेनन्। (The two passwords do not match.)" });
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    const { error } = await supabase.auth.updateUser({ password: pw });
+    setBusy(false);
+    if (error) {
+      setMsg({
+        ok: false,
+        text: /different|same/i.test(error.message)
+          ? "नयाँ पासवर्ड पुरानोभन्दा फरक हुनुपर्छ। (Use a password different from the old one.)"
+          : `पासवर्ड सुरक्षित हुन सकेन: ${error.message}`,
+      });
+      return;
+    }
+    setPw("");
+    setPw2("");
+    setMsg({ ok: true, text: "नयाँ पासवर्ड सुरक्षित भयो। (New password saved.)" });
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-8 border-t border-border pt-6">
+      <h2 className="text-base font-semibold text-foreground">पासवर्ड बदल्नुहोस् (Change password)</h2>
+      <label className="mt-3 block text-sm text-muted-foreground">
+        नयाँ पासवर्ड (कम्तीमा ८ अक्षर)
+        <input
+          type="password"
+          minLength={8}
+          required
+          autoComplete="new-password"
+          value={pw}
+          onChange={(e) => setPw(e.target.value)}
+          className={inputCls}
+        />
+      </label>
+      <label className="mt-3 block text-sm text-muted-foreground">
+        पासवर्ड फेरि टाइप गर्नुहोस् (Re-type password)
+        <input
+          type="password"
+          minLength={8}
+          required
+          autoComplete="new-password"
+          value={pw2}
+          onChange={(e) => setPw2(e.target.value)}
+          className={inputCls}
+        />
+      </label>
+      <button
+        type="submit"
+        disabled={busy}
+        className="mt-4 w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+      >
+        {busy ? "सुरक्षित हुँदैछ…" : "पासवर्ड सुरक्षित गर्नुहोस्"}
+      </button>
+      {msg && (
+        <p className={`mt-3 text-sm font-medium ${msg.ok ? "text-emerald-600" : "text-destructive"}`} role="status">
+          {msg.text}
+        </p>
+      )}
+    </form>
   );
 }

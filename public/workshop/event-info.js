@@ -358,6 +358,26 @@
       a.textContent = "⌂ " + h.label;
       a.hidden = samePage(h.href);
     });
+    mountPasswordLink();
+  }
+
+  /* Next to the home link: a way for a signed-in participant to change their password
+     (for example a temporary one the trainer gave them). */
+  function mountPasswordLink() {
+    if (!window.WS || /\/workshop\/(profile|login)\.html$/.test(location.pathname)) return;
+    WS.init().then(function () {
+      if (!WS.session || !(WS.isApproved && WS.isApproved())) return;
+      document.querySelectorAll("a[data-home]").forEach(function (a) {
+        if (a.parentNode.querySelector("a[data-pw]")) return;
+        var pw = document.createElement("a");
+        pw.setAttribute("data-pw", "");
+        pw.href = "/workshop/profile.html?next=" + encodeURIComponent(location.pathname.replace(/^\/workshop\//, "") + location.search) + "#password";
+        pw.target = "_top";
+        pw.textContent = "🔑 पासवर्ड बदल्नुहोस्";
+        pw.style.cssText = "margin-left:14px;font-weight:600;text-decoration:none;font-size:.92em";
+        a.parentNode.insertBefore(pw, a.nextSibling);
+      });
+    }).catch(function () {});
   }
 
   /* ---------- event links and QR codes (needs qrcode-generator loaded on the page) ---------- */

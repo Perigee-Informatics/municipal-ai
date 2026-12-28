@@ -45,10 +45,20 @@ button:disabled{opacity:.6}
     </form>
     <p id="pMsg" class="msg hide"></p>
   </div>
+  <div class="card" id="password">
+    <h2 style="margin:0;font-size:20px">पासवर्ड बदल्नुहोस्</h2>
+    <p class="muted" style="margin:4px 0 0">प्रशिक्षकले दिएको अस्थायी पासवर्ड प्रयोग गर्दै हुनुहुन्छ भने यहाँ आफ्नै नयाँ पासवर्ड राख्नुहोस्।</p>
+    <form id="pwForm">
+      <label for="pwNew">नयाँ पासवर्ड (कम्तीमा ८ अक्षर)<input id="pwNew" type="password" minlength="8" autocomplete="new-password" required></label>
+      <label for="pwNew2">पासवर्ड फेरि टाइप गर्नुहोस् (Re-type password)<input id="pwNew2" type="password" minlength="8" autocomplete="new-password" required></label>
+      <button type="submit" id="pwSave">पासवर्ड सुरक्षित गर्नुहोस्</button>
+    </form>
+    <p id="pwMsg" class="msg hide" aria-live="polite"></p>
+  </div>
 </div>
-<script src="/workshop/lang.js?v=20261126d"></script>
-<script src="account.js?v=20261126b"></script>
-<script src="event-info.js?v=20261126c"></script>
+<script src="/workshop/lang.js?v=20261228a"></script>
+<script src="account.js?v=20261228a"></script>
+<script src="event-info.js?v=20261228a"></script>
 <script>EVI.home().then(EVI.mountHome).catch(function () {});</script>
 <script>
 (function () {
@@ -56,7 +66,7 @@ button:disabled{opacity:.6}
   function show(text, ok) { var m = $("pMsg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "bad"); m.classList.remove("hide"); }
   // Only allow a relative path inside this site as the destination after saving.
   var raw = new URLSearchParams(location.search).get("next") || "assessment/index.html";
-  var next = /^[A-Za-z0-9_\-\/.]+$/.test(raw) && raw.indexOf("..") === -1 ? raw : "assessment/index.html";
+  var next = /^[A-Za-z0-9_\-\/.?=&]+$/.test(raw) && raw.indexOf("..") === -1 ? raw : "assessment/index.html";
   if (/(^|\/)assessment\/?$/.test(next)) next = next.replace(/assessment\/?$/, "assessment/index.html"); // the host has no /assessment/ folder page
 
   WS.init().then(function () {
@@ -70,6 +80,20 @@ button:disabled{opacity:.6}
     $("pEdu").value = p.education || "";
     $("pOffice").value = p.office || "";
   }).catch(function () { show("जडानमा समस्या। फेरि प्रयास गर्नुहोस्।", false); });
+
+  $("pwForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var m = $("pwMsg");
+    function say(t, ok) { m.textContent = t; m.className = "msg " + (ok ? "ok" : "bad"); m.classList.remove("hide"); }
+    if ($("pwNew").value !== $("pwNew2").value) { say("दुवै पासवर्ड मिलेनन्। फेरि टाइप गर्नुहोस्। (The two passwords do not match.)", false); return; }
+    var btn = $("pwSave"); btn.disabled = true;
+    try {
+      var r = await WS.updatePassword($("pwNew").value);
+      if (r.error) say(/different|same/i.test(r.error.message || "") ? "नयाँ पासवर्ड पुरानोभन्दा फरक हुनुपर्छ।" : "पासवर्ड सुरक्षित हुन सकेन: " + r.error.message, false);
+      else { say("नयाँ पासवर्ड सुरक्षित भयो। अर्को पटक यही पासवर्डले साइन इन गर्नुहोस्।", true); e.target.reset(); }
+    } catch (err) { say("जडानमा समस्या। फेरि प्रयास गर्नुहोस्।", false); }
+    btn.disabled = false;
+  });
 
   $("pForm").addEventListener("submit", async function (e) {
     e.preventDefault();

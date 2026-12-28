@@ -114,6 +114,19 @@
       return client.auth.signOut();
     },
 
+    /* Forgot password: Supabase e-mails a one-time link that opens login.html in "set a new password"
+       mode. The answer is the same whether or not the address is registered. */
+    resetPassword: function (email) {
+      return client.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + "/workshop/login.html?reset=1"
+      });
+    },
+
+    /* Set a new password for the signed-in person (after a reset link, or from their profile). */
+    updatePassword: function (password) {
+      return client.auth.updateUser({ password: password });
+    },
+
     isTrainer: function () {
       return !!(WS.profile && WS.profile.role === "trainer" && WS.profile.status === "approved");
     },

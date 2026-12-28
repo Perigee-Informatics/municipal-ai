@@ -74,6 +74,32 @@ a{color:var(--accent)}
       <button class="primary" type="submit">साइन इन गर्नुहोस्</button>
     </form>
     <p id="inMsg" class="msg hide"></p>
+    <p style="margin:12px 0 0;text-align:center"><a href="#forgot" id="toForgot">पासवर्ड बिर्सनुभयो?</a></p>
+  </section>
+
+  <section class="card hide" id="formForgot">
+    <h2 style="margin:0;font-size:20px">पासवर्ड बिर्सनुभयो?</h2>
+    <p class="muted" style="margin:4px 0 0">दर्ता गर्दा राखेको इमेल लेख्नुहोस्। नयाँ पासवर्ड राख्ने लिंक त्यही इमेलमा पठाइन्छ।</p>
+    <form id="fForgot">
+      <label for="fgEmail">इमेल</label>
+      <input id="fgEmail" type="email" autocomplete="email" required>
+      <button class="primary" type="submit">रिसेट लिंक पठाउनुहोस्</button>
+    </form>
+    <p id="fgMsg" class="msg hide" aria-live="polite"></p>
+    <p style="margin:12px 0 0;text-align:center"><a href="#" id="backToIn">← साइन इनमा फर्कनुहोस्</a></p>
+  </section>
+
+  <section class="card hide" id="formReset">
+    <h2 style="margin:0;font-size:20px">नयाँ पासवर्ड राख्नुहोस्</h2>
+    <p class="muted" style="margin:4px 0 0" id="rsWho"></p>
+    <form id="fReset">
+      <label for="rsPass">नयाँ पासवर्ड (कम्तीमा ८ अक्षर)</label>
+      <input id="rsPass" type="password" minlength="8" autocomplete="new-password" required>
+      <label for="rsPass2">पासवर्ड फेरि टाइप गर्नुहोस् (Re-type password)</label>
+      <input id="rsPass2" type="password" minlength="8" autocomplete="new-password" required>
+      <button class="primary" type="submit">पासवर्ड सुरक्षित गर्नुहोस्</button>
+    </form>
+    <p id="rsMsg" class="msg hide" aria-live="polite"></p>
   </section>
 
   <section class="card hide" id="formUp">
@@ -120,9 +146,9 @@ a{color:var(--accent)}
 
 <p class="site-foot"><a href="/">मुख्य पृष्ठमा फर्कनुहोस्</a> · <a href="/ai-for-all">AI for ALL</a> · <a href="/gallery">ग्यालरी</a></p>
 
-<script src="/workshop/lang.js?v=20261126d"></script>
-<script src="account.js?v=20261126b"></script>
-<script src="event-info.js?v=20261126c"></script>
+<script src="/workshop/lang.js?v=20261228a"></script>
+<script src="account.js?v=20261228a"></script>
+<script src="event-info.js?v=20261228a"></script>
 <script>EVI.home().then(EVI.mountHome).catch(function () {});</script>
 <script>
 /* Organiser of the event this visitor came for (link with ?event=CODE, or their own event once signed in). */
@@ -136,19 +162,66 @@ EVI.resolve().then(function (ev) { var i = EVI.info(ev); if (i && i.org) documen
   function $(id) { return document.getElementById(id); }
   function show(el, text, cls) { el.textContent = text; el.className = "msg " + cls; }
 
-  // login.html#signup (the landing page's "नयाँ दर्ता" link) opens the sign-up form.
-  if (location.hash === "#signup") setTimeout(function () { var t = $("tabUp"); if (t) t.click(); }, 0);
+  /* A password-reset e-mail link lands here with its one-time token in the address (#...type=recovery).
+     Read it before WS.init(), which signs the person in from it and clears the address. */
+  var authHash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var authQuery = new URLSearchParams(location.search);
+  var recovering = authHash.get("type") === "recovery";
+  var linkError = authHash.get("error_code") || authHash.get("error") || authQuery.get("error_code") || "";
+
+  var PANES = ["formIn", "formUp", "formForgot", "formReset"];
+  function showPane(id) {
+    PANES.forEach(function (p) { $(p).classList.toggle("hide", p !== id); });
+    var tabs = id === "formIn" || id === "formUp";
+    document.querySelector(".tabs").classList.toggle("hide", !tabs);
+    if (tabs) {
+      $("tabIn").setAttribute("aria-selected", String(id === "formIn"));
+      $("tabUp").setAttribute("aria-selected", String(id === "formUp"));
+    }
+  }
+
+  // login.html#signup (the landing page's "नयाँ दर्ता" link) opens the sign-up form; #forgot the reset form.
+  if (location.hash === "#signup") setTimeout(function () { showPane("formUp"); }, 0);
+  if (location.hash === "#forgot") setTimeout(function () { showPane("formForgot"); }, 0);
   document.querySelectorAll("[data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var up = b.getAttribute("data-tab") === "up";
-      $("tabIn").setAttribute("aria-selected", String(!up));
-      $("tabUp").setAttribute("aria-selected", String(up));
-      $("formIn").classList.toggle("hide", up);
-      $("formUp").classList.toggle("hide", !up);
+      showPane(b.getAttribute("data-tab") === "up" ? "formUp" : "formIn");
     });
   });
+  $("toForgot").addEventListener("click", function (e) {
+    e.preventDefault();
+    var typed = $("inEmail").value.trim();
+    if (typed && !$("fgEmail").value) $("fgEmail").value = typed;
+    $("fgMsg").classList.add("hide");
+    showPane("formForgot"); $("fgEmail").focus();
+  });
+  $("backToIn").addEventListener("click", function (e) { e.preventDefault(); showPane("formIn"); });
+
+  if (linkError && !recovering) {
+    // An old or already-used reset link: offer a fresh one straight away.
+    showPane("formForgot");
+    show($("fgMsg"), /expired|otp/i.test(linkError)
+      ? "यो लिंकको म्याद सकियो वा पहिले नै प्रयोग भइसक्यो। नयाँ लिंक माग्नुहोस्।"
+      : "लिंक खोल्न सकिएन। नयाँ लिंक माग्नुहोस्।", "bad");
+    $("fgMsg").classList.remove("hide");
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])(error[^&]*|reset=1)(&|$)/g, "$1").replace(/[?&]$/, "")); } catch (e) {}
+  }
+
+  function showReset() {
+    showPane("formReset");
+    var who = WS.session && WS.session.user && WS.session.user.email;
+    $("rsWho").textContent = who ? "खाता: " + who : "";
+    $("rsPass").focus();
+  }
 
   WS.init().then(function () {
+    if (recovering) {
+      if (WS.session) { showReset(); return; }
+      showPane("formForgot");
+      show($("fgMsg"), "लिंक खोल्न सकिएन। नयाँ लिंक माग्नुहोस्।", "bad"); $("fgMsg").classList.remove("hide");
+      return;
+    }
+    if (linkError) return;   // stay on "ask for a new link" even if an older session is still stored
     if (WS.session) routeSignedIn();
   }).catch(function () {
     show($("inMsg"), "जडानमा समस्या। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।", "bad");
@@ -179,7 +252,7 @@ EVI.resolve().then(function (ev) { var i = EVI.info(ev); if (i && i.org) documen
       if (list.length) { explicitNext = false; next = "assessment/index.html"; }
     }
     if (r && r.error || list.length < 2) { location.href = destinationFor(list[0]); return; }
-    ["formIn", "formUp"].forEach(function (id) { $(id).classList.add("hide"); });
+    PANES.forEach(function (id) { $(id).classList.add("hide"); });
     document.querySelector(".tabs").classList.add("hide");
     var card = $("chooseEv"); card.classList.remove("hide");
     var name = WS.profile && WS.profile.full_name ? WS.profile.full_name + "ज्यू, " : "";
@@ -279,6 +352,53 @@ EVI.resolve().then(function (ev) { var i = EVI.info(ev); if (i && i.org) documen
       show(box, "जडानमा समस्या। फेरि प्रयास गर्नुहोस्।", "bad"); box.classList.remove("hide");
     } finally { btn.disabled = false; }
   });
+  $("fForgot").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var box = $("fgMsg"); box.classList.add("hide");
+    var btn = e.target.querySelector("button"); btn.disabled = true;
+    try {
+      await WS.init();
+      var r = await WS.resetPassword($("fgEmail").value.trim());
+      if (r.error && (r.error.status === 429 || /rate|seconds/i.test(r.error.message || ""))) {
+        show(box, "धेरै पटक अनुरोध भयो। केही मिनेटपछि फेरि प्रयास गर्नुहोस्।", "bad");
+      } else if (r.error) {
+        show(box, "लिंक पठाउन सकिएन: " + r.error.message, "bad");
+      } else {
+        // Same answer whether or not the address is registered, so no one can test addresses here.
+        show(box, "यो इमेल दर्ता छ भने रिसेट लिंक पठाइयो। केही मिनेटमा इमेल (Spam/Promotions पनि) जाँच्नुहोस्।", "ok");
+      }
+    } catch (err) {
+      show(box, "जडानमा समस्या। फेरि प्रयास गर्नुहोस्।", "bad");
+    } finally { box.classList.remove("hide"); btn.disabled = false; }
+  });
+
+  $("fReset").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var box = $("rsMsg"); box.classList.add("hide");
+    if ($("rsPass").value !== $("rsPass2").value) {
+      show(box, "दुवै पासवर्ड मिलेनन्। फेरि टाइप गर्नुहोस्। (The two passwords do not match.)", "bad");
+      box.classList.remove("hide"); $("rsPass2").focus(); $("rsPass2").select(); return;
+    }
+    var btn = e.target.querySelector("button"); btn.disabled = true;
+    try {
+      await WS.init();
+      var r = await WS.updatePassword($("rsPass").value);
+      if (r.error) {
+        show(box, /different|same/i.test(r.error.message || "")
+          ? "नयाँ पासवर्ड पुरानोभन्दा फरक हुनुपर्छ।"
+          : "पासवर्ड सुरक्षित हुन सकेन: " + r.error.message, "bad");
+        box.classList.remove("hide"); btn.disabled = false; return;
+      }
+      show(box, "नयाँ पासवर्ड सुरक्षित भयो। अब अगाडि बढ्दै…", "ok"); box.classList.remove("hide");
+      try { history.replaceState(null, "", location.pathname); } catch (x) {}
+      recovering = false;
+      await WS.loadProfile();
+      setTimeout(function () { showPane("formIn"); routeSignedIn(); }, 900);
+    } catch (err) {
+      show(box, "जडानमा समस्या। फेरि प्रयास गर्नुहोस्।", "bad"); box.classList.remove("hide"); btn.disabled = false;
+    }
+  });
+
   // A tap on "sign in" before this script loaded was held back (see the forms' onsubmit); send it now.
   if (window.earlySubmit) { var early = $(window.earlySubmit); window.earlySubmit = null; if (early && early.requestSubmit) early.requestSubmit(); }
 })();

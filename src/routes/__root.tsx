@@ -80,6 +80,15 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* A password-reset e-mail link may land on any page (e.g. "/" when the reset page is not on the
+            auth redirect list). Send it to the sign-in page, which sets the new password, before the
+            app's own auth client reads and clears the one-time token. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var h=location.hash||'';if(/(^#|&)type=recovery(&|$)|error_code=otp_expired/.test(h)&&location.pathname!=='/workshop/login.html'){location.replace('/workshop/login.html'+h);}}catch(e){}})();",
+          }}
+        />
         <HeadContent />
       </head>
       <body>
