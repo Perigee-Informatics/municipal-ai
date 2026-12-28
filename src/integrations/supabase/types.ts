@@ -20,6 +20,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -37,6 +38,7 @@ export type Database = {
           key: string
           value: boolean
         }
+        ComputedFields: never
         Insert: {
           key: string
           value?: boolean
@@ -76,6 +78,7 @@ export type Database = {
           venue_mode: string
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           attachment_path?: string | null
@@ -167,6 +170,7 @@ export type Database = {
           test: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           age_group?: string | null
           answers?: Json | null
@@ -213,6 +217,7 @@ export type Database = {
           sort_order: number
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           issuer?: string | null
@@ -246,6 +251,7 @@ export type Database = {
           sort_order: number
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           degree: string
           degree_ne?: string | null
@@ -286,6 +292,7 @@ export type Database = {
           thumb_path: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           bytes?: number | null
           caption?: string
@@ -330,6 +337,7 @@ export type Database = {
           name_ne: string | null
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           id?: string
@@ -364,6 +372,7 @@ export type Database = {
           pre_open: boolean
           question_ids: number[]
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           code: string
@@ -415,6 +424,7 @@ export type Database = {
           package_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           html: string
           key: string
@@ -444,6 +454,7 @@ export type Database = {
           title: string
           title_ne: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           description?: string | null
@@ -483,6 +494,7 @@ export type Database = {
           title: string
           title_ne: string | null
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           description_ne?: string | null
@@ -516,6 +528,7 @@ export type Database = {
           watch_expires_at: string | null
           watch_resource_id: string | null
         }
+        ComputedFields: never
         Insert: {
           calendar_id?: string
           connected_email?: string | null
@@ -554,6 +567,7 @@ export type Database = {
           sort_order: number
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -581,6 +595,7 @@ export type Database = {
           min_notice_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepting?: boolean
           closed_message?: string | null
@@ -620,6 +635,7 @@ export type Database = {
           sort_order: number
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           city?: string | null
@@ -660,6 +676,7 @@ export type Database = {
           event_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           event_id: string
@@ -680,6 +697,49 @@ export type Database = {
           },
           {
             foreignKeyName: "participant_events_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      participant_reports: {
+        Row: {
+          certificate_url: string | null
+          created_at: string
+          data: NonNullable<Json>
+          event_id: string
+          profile_id: string
+          report_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_url?: string | null
+          created_at?: string
+          data: NonNullable<Json>
+          event_id: string
+          profile_id: string
+          report_url?: string | null
+        }
+        Update: {
+          certificate_url?: string | null
+          created_at?: string
+          data?: NonNullable<Json>
+          event_id?: string
+          profile_id?: string
+          report_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "participant_reports_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "participant_reports_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -715,6 +775,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           cv_path?: string | null
           email?: string | null
@@ -784,6 +845,7 @@ export type Database = {
           role: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           age_group?: string | null
           created_at?: string
@@ -828,6 +890,7 @@ export type Database = {
           venue: string | null
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           authors?: string | null
           id?: string
@@ -855,6 +918,7 @@ export type Database = {
           id: number
           remap: number[] | null
         }
+        ComputedFields: never
         Insert: {
           a: number
           e?: string
@@ -878,6 +942,7 @@ export type Database = {
           session_date: string
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           end_time: string
           google_event_id?: string | null
@@ -912,6 +977,7 @@ export type Database = {
           name_ne: string | null
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           id?: string
@@ -940,6 +1006,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           highlights?: string[]
@@ -999,6 +1066,7 @@ export type Database = {
           venue_mode: string
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -1116,6 +1184,7 @@ export type Database = {
           storage_path: string
           story_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -1158,6 +1227,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           audience?: string | null
           created_at?: string
@@ -1191,6 +1261,7 @@ export type Database = {
           session_date: string | null
           test: string | null
         }
+        ComputedFields: never
         Insert: {
           client?: string | null
           code: string
@@ -1215,6 +1286,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1238,6 +1310,7 @@ export type Database = {
           ratings: number[]
           recommend: boolean
         }
+        ComputedFields: never
         Insert: {
           best_session?: string | null
           created_at?: string
@@ -1266,7 +1339,7 @@ export type Database = {
     }
     Functions: {
       active_event_brand: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           event_dates: string[]
@@ -1284,7 +1357,7 @@ export type Database = {
         Returns: boolean
       }
       get_public_events: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           city: string
           country: string
@@ -1308,22 +1381,9 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_approved: { Args: never; Returns: boolean }
-      public_training_sessions: {
-        Args: never
-        Returns: {
-          address: string | null
-          code: string
-          event_dates: string[] | null
-          is_active: boolean
-          materials_public: boolean
-          name: string
-          organized_by: string | null
-          package_key: string | null
-        }[]
-      }
-      is_staff: { Args: never; Returns: boolean }
-      is_trainer: { Args: never; Returns: boolean }
+      is_approved: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_trainer: { Args: Record<PropertyKey, never>; Returns: boolean }
       landing_gallery: {
         Args: { p_limit?: number }
         Returns: {
@@ -1341,7 +1401,7 @@ export type Database = {
       }
       materials_access: { Args: { p_code?: string }; Returns: boolean }
       my_events: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           code: string
@@ -1398,6 +1458,19 @@ export type Database = {
       public_review: {
         Args: { p_code: string; p_participant: string; p_test: string }
         Returns: Json
+      }
+      public_training_sessions: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          address: string
+          code: string
+          event_dates: string[]
+          is_active: boolean
+          materials_public: boolean
+          name: string
+          organized_by: string
+          package_key: string
+        }[]
       }
       recent_request_count: { Args: { _email: string }; Returns: number }
       request_is_fresh: { Args: { _id: string }; Returns: boolean }
