@@ -36,6 +36,13 @@
       "when": 1795704137241,
       "tag": "0004_restrict_site_files_read_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798477172146,
+      "tag": "0005_drop_events_one_active_index",
+      "breakpoints": true
     }
   ]
 }

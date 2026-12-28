@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.events_one_active;
