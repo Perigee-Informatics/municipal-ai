@@ -191,6 +191,14 @@
     },
 
     /* Ideal answers to the exercises of one package (trainer only; RLS returns no rows to anyone else). */
+    /* Does the signed-in person have published results (participant_reports; RLS: own rows)? */
+    hasResults: function () {
+      if (!this.session) return Promise.resolve(false);
+      return client.from("participant_reports").select("event_id", { count: "exact", head: true })
+        .eq("profile_id", this.session.user.id)
+        .then(function (r) { return !r.error && (r.count || 0) > 0; }, function () { return false; });
+    },
+
     listAnswers: function (packageKey) {
       return client.from("exercise_answers").select("key,html").eq("package_key", packageKey);
     },

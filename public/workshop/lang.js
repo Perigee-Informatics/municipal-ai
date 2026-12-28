@@ -36,6 +36,7 @@
     ["इमेल वा पासवर्ड मिलेन।", "The e-mail or password is wrong."],
     // forgot / reset / change password
     ["पासवर्ड बिर्सनुभयो?", "Forgot password?"],
+    ["📊 मेरो नतिजा र प्रमाणपत्र", "📊 My results & certificate"],
     ["दर्ता गर्दा राखेको इमेल लेख्नुहोस्। नयाँ पासवर्ड राख्ने लिंक त्यही इमेलमा पठाइन्छ।", "Type the e-mail you registered with. A link to set a new password is sent to it."],
     ["रिसेट लिंक पठाउनुहोस्", "Send reset link"], ["← साइन इनमा फर्कनुहोस्", "← Back to sign in"],
     ["नयाँ पासवर्ड राख्नुहोस्", "Set a new password"], ["नयाँ पासवर्ड (कम्तीमा ८ अक्षर)", "New password (at least 8 characters)"],

@@ -21,6 +21,7 @@ import { Route as RequestRouteImport } from './routes/request'
 import { Route as StoryMapRouteImport } from './routes/story-map'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedMyResultsRouteImport } from './routes/_authenticated/my-results'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminCalendarRouteImport } from './routes/_authenticated/admin.calendar'
 import { Route as AuthenticatedAdminCatalogRouteImport } from './routes/_authenticated/admin.catalog'
@@ -102,6 +103,11 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyResultsRoute = AuthenticatedMyResultsRouteImport.update({
+  id: '/my-results',
+  path: '/my-results',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/story-map': typeof StoryMapRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/my-results': typeof AuthenticatedMyResultsRoute
   '/admin/calendar': typeof AuthenticatedAdminCalendarRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
@@ -287,6 +294,7 @@ export interface FileRoutesByTo {
   '/request': typeof RequestRoute
   '/story-map': typeof StoryMapRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/my-results': typeof AuthenticatedMyResultsRoute
   '/admin/calendar': typeof AuthenticatedAdminCalendarRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
@@ -325,6 +333,7 @@ export interface FileRoutesById {
   '/story-map': typeof StoryMapRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/my-results': typeof AuthenticatedMyResultsRoute
   '/_authenticated/admin/calendar': typeof AuthenticatedAdminCalendarRoute
   '/_authenticated/admin/catalog': typeof AuthenticatedAdminCatalogRoute
   '/_authenticated/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/story-map'
     | '/account'
     | '/admin'
+    | '/my-results'
     | '/admin/calendar'
     | '/admin/catalog'
     | '/admin/portfolio'
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/story-map'
     | '/account'
+    | '/my-results'
     | '/admin/calendar'
     | '/admin/catalog'
     | '/admin/portfolio'
@@ -435,6 +446,7 @@ export interface FileRouteTypes {
     | '/story-map'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/_authenticated/my-results'
     | '/_authenticated/admin/calendar'
     | '/_authenticated/admin/catalog'
     | '/_authenticated/admin/portfolio'
@@ -560,6 +572,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-results': {
+      id: '/_authenticated/my-results'
+      path: '/my-results'
+      fullPath: '/my-results'
+      preLoaderRoute: typeof AuthenticatedMyResultsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/': {
@@ -787,11 +806,13 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedMyResultsRoute: typeof AuthenticatedMyResultsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedMyResultsRoute: AuthenticatedMyResultsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

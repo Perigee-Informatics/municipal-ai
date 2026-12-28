@@ -377,6 +377,16 @@
         pw.textContent = window.L ? window.L("🔑 पासवर्ड बदल्नुहोस्", "🔑 Change password") : "🔑 पासवर्ड बदल्नुहोस्";
         pw.style.cssText = "margin-left:14px;font-weight:600;text-decoration:none;font-size:.92em";
         a.parentNode.insertBefore(pw, a.nextSibling);
+        // "My results" next to it, once the trainer has published this person's results
+        if (WS.hasResults) WS.hasResults().then(function (yes) {
+          if (!yes || document.querySelector("a[data-results]")) return;
+          var rs = document.createElement("a");
+          rs.setAttribute("data-results", "");
+          rs.href = "/my-results"; rs.target = "_top";
+          rs.textContent = window.L ? window.L("📊 मेरो नतिजा र प्रमाणपत्र", "📊 My results & certificate") : "📊 My results & certificate";
+          rs.style.cssText = pw.style.cssText;
+          pw.parentNode.insertBefore(rs, pw.nextSibling);
+        });
       });
     }).catch(function () {});
   }

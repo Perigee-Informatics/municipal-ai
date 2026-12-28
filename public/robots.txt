@@ -1,14 +1,24 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /workshop/results/
+Disallow: /my-results
 
 User-agent: Bingbot
 Allow: /
+Disallow: /workshop/results/
+Disallow: /my-results
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /workshop/results/
+Disallow: /my-results
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /workshop/results/
+Disallow: /my-results
 
 User-agent: *
 Allow: /
+Disallow: /workshop/results/
+Disallow: /my-results

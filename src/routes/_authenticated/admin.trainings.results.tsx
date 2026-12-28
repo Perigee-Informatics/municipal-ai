@@ -5,6 +5,8 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { AdminPage, Field, Panel, selectCls } from "@/components/admin/AdminPage";
 import { FeedbackSummary } from "@/components/admin/FeedbackSummary";
+import { IndividualResults } from "@/components/results/IndividualResults";
+import { fetchReports } from "@/lib/participant-results";
 import { Button } from "@/components/ui/button";
 import { courseOfKey, eventsQuery, eventTitle, feedbackQuery, packagesQuery, sortEvents } from "@/lib/training-data";
 
@@ -40,6 +42,8 @@ function Results() {
         <iframe src={dash} title="Test dashboard" className="h-[70vh] w-full rounded-b-xl bg-white" />
       </Panel>
 
+      <IndividualPanel />
+
       <Panel
         title="Participant feedback"
         actions={
@@ -69,5 +73,42 @@ function Results() {
         )}
       </Panel>
     </AdminPage>
+  );
+}
+
+/** Trainers: the same results page a participant sees, for any participant with published results. */
+function IndividualPanel() {
+  const { data: rows = [], isLoading } = useQuery({ queryKey: ["participant-reports"], queryFn: () => fetchReports() });
+  const [who, setWho] = useState("");
+  // one entry per person (a person with two accounts has two identical rows)
+  const people = Array.from(new Map(rows.map((r) => [`${r.event_id}:${r.data.cert}`, r])).values()).sort((a, b) =>
+    a.data.cert.localeCompare(b.data.cert),
+  );
+  const row = people.find((r) => `${r.event_id}:${r.data.cert}` === who);
+  return (
+    <Panel
+      title="Individual results"
+      description="Each participant's learning curve, analytics, certificate and assessment report, as they see it on their My results page."
+      actions={
+        <Field label="" className="w-80">
+          <select className={selectCls} value={who} onChange={(e) => setWho(e.target.value)} aria-label="Participant">
+            <option value="">{isLoading ? "Loading…" : `Choose a participant (${people.length})`}</option>
+            {people.map((r) => (
+              <option key={`${r.event_id}:${r.data.cert}`} value={`${r.event_id}:${r.data.cert}`}>
+                {r.data.name} · {r.data.cert}
+              </option>
+            ))}
+          </select>
+        </Field>
+      }
+    >
+      {row ? (
+        <IndividualResults row={row} />
+      ) : (
+        <p className="text-muted-foreground">
+          <Tx>Choose a participant to see their results.</Tx>
+        </p>
+      )}
+    </Panel>
   );
 }
