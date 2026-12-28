@@ -66,6 +66,7 @@ const NE: Record<string, string> = {
   "Create accounts yourself": "आफैँ खाता बनाउनुहोस्",
   "Participant feedback": "सहभागी पृष्ठपोषण",
   "Test dashboard": "परीक्षा ड्यासबोर्ड",
+  "Individual results": "व्यक्तिगत नतिजा",
   "Test results": "परीक्षा नतिजा",
   "Event details": "कार्यक्रम विवरण",
   "Event link and QR codes": "कार्यक्रमको लिङ्क र QR कोड",
